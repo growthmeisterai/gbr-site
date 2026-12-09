@@ -60,7 +60,7 @@
       msgEl.innerHTML = 'Only <strong>' + fmt(plan.price - total) + ' more</strong> gets you the full <strong>' + plan.name + '</strong> plan.';
       alt.hidden = false; alt.textContent = 'See ' + plan.name; alt.href = '#';
     } else {
-      msgEl.textContent = 'Starters marked one-time or per session are billed once; the rest monthly.';
+      msgEl.textContent = 'All services are monthly subscriptions. Cancel anytime.';
     }
   }
   picks.forEach(function (p) { p.querySelectorAll('input').forEach(function (i) { i.addEventListener('change', update); }); });
@@ -139,12 +139,12 @@ var STRIPE_LINKS = {
     delivery: 'https://buy.stripe.com/test_9B6eV63P59W29uMbbHbo405',
     reviews: 'https://buy.stripe.com/test_8x27sEadt7NU8qIfrXbo406',
     analytics: 'https://buy.stripe.com/test_14A8wIbhx3xEfTagw1bo407',
-    influencers: 'https://buy.stripe.com/test_14AdR22L10lsbCU7Zvbo408',
-    direct: 'https://buy.stripe.com/test_aFadR299p3xEcGYdjPbo409',
-    catering: 'https://buy.stripe.com/test_14A4gs0CT8RYayQ3Jfbo40a',
-    menu: 'https://buy.stripe.com/test_fZu3co99peci9uMbbHbo40b',
-    operations: 'https://buy.stripe.com/test_8x27sEclBb068qI5Rnbo40c',
-    consulting: 'https://buy.stripe.com/test_14AaEQ71hc4a36oa7Dbo40d'
+    influencers: 'https://buy.stripe.com/test_eVqdR271hb069uM4Njbo40e',
+    direct: 'https://buy.stripe.com/test_6oU28k2L1c4agXe3Jfbo40f',
+    catering: 'https://buy.stripe.com/test_eVq00c4T9fgmgXe6Vrbo40g',
+    menu: 'https://buy.stripe.com/test_cNicMY99pd8e36o2Fbbo40h',
+    operations: 'https://buy.stripe.com/test_28E14g85lc4a0YgdjPbo40i',
+    consulting: 'https://buy.stripe.com/test_7sY7sE1GX4BIgXecfLbo40j'
   }
 };
 (function () {
@@ -174,7 +174,7 @@ var STRIPE_LINKS = {
 (function () {
   var lead = document.getElementById('ty-lead');
   if (!lead) return;
-  var labels = { lehrling: 'the Lehrling plan', geselle: 'the Geselle plan', meister: 'the Meister plan', seo: 'the Local SEO & GEO starter', video: 'the video content starter', delivery: 'the delivery platform starter', reviews: 'the reviews & responses starter', analytics: 'the profit analytics starter', influencers: 'the influencer shortlist', direct: 'the website health check', catering: 'the catering platform setup', menu: 'the menu margin review', operations: 'the operations review session', consulting: 'the strategy call' };
+  var labels = { lehrling: 'the Lehrling plan', geselle: 'the Geselle plan', meister: 'the Meister plan', seo: 'the Local SEO & GEO starter', video: 'the video content starter', delivery: 'the delivery platform starter', reviews: 'the reviews & responses starter', analytics: 'the profit analytics starter', influencers: 'the influencer partnerships starter', direct: 'the direct ordering website starter', catering: 'the catering starter', menu: 'the menu engineering starter', operations: 'the operations consulting starter', consulting: 'the strategy consulting starter' };
   var item = new URLSearchParams(window.location.search).get('item');
   if (labels[item]) lead.textContent = 'Thank you for choosing ' + labels[item] + '. A receipt is on its way to your inbox.';
   var book = document.getElementById('ty-book');
