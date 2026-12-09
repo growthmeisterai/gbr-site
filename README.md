@@ -9,6 +9,7 @@ Website of **Avik Chattopadhyay & Jaideep Singh GbR** (Growth Meister AI): growt
 | `services.html` | All services (with anchors `#delivery`, `#reviews`, `#menu`, `#analytics`, `#direct`, `#seo`, `#video`, `#influencers`, `#catering`, `#operations`, `#consulting`) |
 | `how-it-works.html` | Process |
 | `about.html` | About & team |
+| `pricing.html` | Pricing: $99/mo starter plans, $2,499/mo All-In Bundle |
 | `contact.html` | Free profit audit request (opens the visitor's email app; no data stored) |
 | `impressum.html` | Impressum (§ 5 DDG) |
 | `datenschutz.html` | Datenschutzerklärung / privacy policy |

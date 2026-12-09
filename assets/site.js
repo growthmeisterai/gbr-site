@@ -17,6 +17,9 @@
   // Contact form: compose an email (no third-party form service, nothing stored)
   var form = document.getElementById('audit-form');
   if (form) {
+    var plan = new URLSearchParams(window.location.search).get('plan');
+    var sel = document.getElementById('plan');
+    if (plan && sel) sel.value = plan;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(form);
@@ -27,6 +30,7 @@
         'City: ' + (d.get('city') || ''),
         'Email: ' + (d.get('email') || ''),
         'Phone: ' + (d.get('phone') || ''),
+        'Plan: ' + (sel && sel.value ? sel.options[sel.selectedIndex].text : 'Not sure yet'),
         'Monthly sales (approx.): ' + (d.get('sales') || ''),
         'Delivery platforms: ' + (d.get('platforms') || ''),
         'Interested in: ' + services,
