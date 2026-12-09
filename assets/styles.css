@@ -392,3 +392,5 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--paprika); o
 .try { display: inline-block; margin-top: 6px; font-size: .85rem; font-weight: 700; text-decoration: none; color: var(--paprika-dark) !important; }
 @media (max-width: 760px) { .pick { grid-template-columns: 1fr; } .calc--picker { grid-template-columns: 1fr; } }
 .calc__alt[hidden] { display: none; }
+.form--simple { max-width: 460px; }
+.form__selection { background: #eef5f0; color: var(--basil); border-radius: 10px; padding: 12px 14px; font-weight: 600; font-size: .92rem; margin: 0; }

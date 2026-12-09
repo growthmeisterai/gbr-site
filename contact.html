@@ -31,64 +31,22 @@
 <section class="page-head">
   <div class="container">
     <span class="eyebrow">Contact</span>
-    <h1>Request your free profit audit</h1>
-    <p class="lead">Tell us about your restaurant. We'll reply within two business days to set up a short call and explain what we need for the audit.</p>
+    <h1>Book your free profit audit</h1>
+    <p class="lead">Leave your name, phone and email, then pick a time that suits you. It takes 30 seconds.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container grid grid--2" style="gap:56px;grid-template-columns:1.3fr .7fr">
-    <form class="form" id="audit-form" novalidate>
-      <div class="form__row">
-        <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-        <div><label for="restaurant">Restaurant name</label><input id="restaurant" name="restaurant" required></div>
-      </div>
-      <div class="form__row">
-        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-      </div>
-      <div class="form__row">
-        <div><label for="city">City</label><input id="city" name="city"></div>
-        <div>
-          <label for="sales">Approx. monthly sales</label>
-          <select id="sales" name="sales">
-            <option value="">Prefer not to say</option>
-            <option>Under $50k</option>
-            <option>$50k–$150k</option>
-            <option>$150k–$300k</option>
-            <option>Over $300k</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label for="plan">Plan you're interested in</label>
-        <select id="plan" name="plan">
-          <option value="">Not sure yet, start with the free audit</option>
-          <option value="single">Single services à la carte (from $99)</option>
-          <option value="lehrling">Lehrling ($599/mo)</option>
-          <option value="geselle">Geselle ($1,299/mo)</option>
-          <option value="meister">Meister ($2,499/mo)</option>
-        </select>
-      </div>
-      <div><label for="platforms">Which delivery platforms are you on?</label><input id="platforms" name="platforms" placeholder="e.g. DoorDash, Uber Eats, Grubhub"></div>
-      <fieldset style="border:0;padding:0;margin:0">
-        <legend style="font-weight:600;font-size:.92rem;margin-bottom:10px">I'm interested in</legend>
-        <div class="checkboxes">
-          <label><input type="checkbox" name="services" value="Delivery platform growth"> Delivery platform growth</label>
-          <label><input type="checkbox" name="services" value="Reviews and responses"> Reviews &amp; responses</label>
-          <label><input type="checkbox" name="services" value="Local SEO and GEO"> Local SEO &amp; GEO</label>
-          <label><input type="checkbox" name="services" value="Menu engineering"> Menu engineering &amp; redesign</label>
-          <label><input type="checkbox" name="services" value="Analytics"> Sales &amp; profit analytics</label>
-          <label><input type="checkbox" name="services" value="Website"> Direct ordering website</label>
-          <label><input type="checkbox" name="services" value="Video and social ads"> Video content &amp; social ads</label>
-          <label><input type="checkbox" name="services" value="Influencer partnerships"> Influencer partnerships</label>
-          <label><input type="checkbox" name="services" value="Catering"> Catering &amp; new channels</label>
-          <label><input type="checkbox" name="services" value="Operations"> Operations consulting</label>
-        </div>
-      </fieldset>
-      <div><label for="message">Anything else we should know?</label><textarea id="message" name="message" rows="5"></textarea></div>
-      <div><button class="btn btn--primary" type="submit">Send request</button></div>
-      <p class="form__note" id="form-status" aria-live="polite">Submitting opens your email app with your details filled in. Nothing is stored on this website. See our <a href="datenschutz.html">privacy policy</a>.</p>
+    <form class="form form--simple" id="audit-form">
+      <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <input type="hidden" name="plan" id="plan">
+      <input type="hidden" name="services" id="services">
+      <p class="form__selection" id="form-selection" hidden></p>
+      <div><button class="btn btn--primary" type="submit">Book my free profit audit</button></div>
+      <p class="form__note" id="form-status" aria-live="polite">Next, you'll pick a time for a 20-minute call. See our <a href="datenschutz.html">privacy policy</a>.</p>
     </form>
     <aside>
       <div class="card">

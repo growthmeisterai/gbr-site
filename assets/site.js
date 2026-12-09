@@ -14,37 +14,7 @@
     el.textContent = new Date().getFullYear();
   });
 
-  // Contact form: compose an email (no third-party form service, nothing stored)
-  var form = document.getElementById('audit-form');
-  if (form) {
-    var plan = new URLSearchParams(window.location.search).get('plan');
-    var sel = document.getElementById('plan');
-    if (plan && sel) sel.value = plan;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var d = new FormData(form);
-      var services = d.getAll('services').join(', ') || 'Not sure yet';
-      var lines = [
-        'Name: ' + (d.get('name') || ''),
-        'Restaurant: ' + (d.get('restaurant') || ''),
-        'City: ' + (d.get('city') || ''),
-        'Email: ' + (d.get('email') || ''),
-        'Phone: ' + (d.get('phone') || ''),
-        'Plan: ' + (sel && sel.value ? sel.options[sel.selectedIndex].text : 'Not sure yet'),
-        'Monthly sales (approx.): ' + (d.get('sales') || ''),
-        'Delivery platforms: ' + (d.get('platforms') || ''),
-        'Interested in: ' + services,
-        '',
-        'Message:',
-        d.get('message') || ''
-      ];
-      var subject = 'Free profit audit request: ' + (d.get('restaurant') || 'Restaurant');
-      window.location.href = 'mailto:growth.meister.ai@gmail.com?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      var note = document.getElementById('form-status');
-      if (note) note.textContent = 'Your email app should open with the details filled in. If it does not, email us directly at growth.meister.ai@gmail.com.';
-    });
-  }
+  // Contact form: see SITE_CONFIG at the bottom of this file
 })();
 
 // Service picker: Off / Starter / Full per service; suggests a plan if cheaper
@@ -97,14 +67,58 @@
   update();
 })();
 
-// Contact form: prefill from ?services=
+// ---------------------------------------------------------------
+// SITE_CONFIG: paste your links here.
+//   formEndpoint: Formspree form URL, e.g. https://formspree.io/f/abcdwxyz
+//   calendlyUrl:  Calendly event link, e.g. https://calendly.com/growth-meister/audit
+// Leave empty and the form falls back to opening an email.
+// ---------------------------------------------------------------
+var SITE_CONFIG = {
+  email: 'growth.meister.ai@gmail.com',
+  formEndpoint: '',
+  calendlyUrl: ''
+};
+
+// Contact form: 3 fields -> send to Formspree -> open Calendly prefilled
 (function () {
   var form = document.getElementById('audit-form');
   if (!form) return;
-  var raw = new URLSearchParams(window.location.search).get('services');
-  if (!raw) return;
+  var params = new URLSearchParams(window.location.search);
   var names = { seo: 'Local SEO & GEO', video: 'Video content & social ads', influencers: 'Influencer partnerships', delivery: 'Delivery platform management', reviews: 'Reviews & responses', direct: 'Direct ordering website', catering: 'Catering & new channels', analytics: 'Sales & profit analytics', menu: 'Menu engineering & redesign', operations: 'Operations consulting', consulting: 'Strategy & tech consulting' };
-  var lines = raw.split(',').map(function (p) { var a = p.split(':'); return '- ' + (names[a[0]] || a[0]) + ' (' + (a[1] === 'full' ? 'Full service' : '$99 starter') + ')'; });
-  var msg = document.getElementById('message');
-  if (msg && !msg.value) msg.value = 'I would like to try:\n' + lines.join('\n');
+  var planNames = { lehrling: 'Lehrling ($599/mo)', geselle: 'Geselle ($1,299/mo)', meister: 'Meister ($2,499/mo)', single: 'Individual services' };
+  var plan = params.get('plan') || '';
+  var services = (params.get('services') || '').split(',').filter(Boolean).map(function (x) {
+    var a = x.split(':'); return (names[a[0]] || a[0]) + ' (' + (a[1] === 'full' ? 'Full' : '$99 starter') + ')';
+  }).join('; ');
+  document.getElementById('plan').value = planNames[plan] || '';
+  document.getElementById('services').value = services;
+  var selEl = document.getElementById('form-selection');
+  if (services || planNames[plan] && plan !== 'single') {
+    selEl.hidden = false;
+    selEl.textContent = 'Your selection: ' + (services || planNames[plan]);
+  }
+  var status = document.getElementById('form-status');
+
+  function goCalendly(d) {
+    if (!SITE_CONFIG.calendlyUrl) { status.textContent = 'Thanks! We will call or email you within one business day.'; return; }
+    var u = SITE_CONFIG.calendlyUrl + (SITE_CONFIG.calendlyUrl.indexOf('?') > -1 ? '&' : '?') +
+      'name=' + encodeURIComponent(d.get('name')) + '&email=' + encodeURIComponent(d.get('email')) + '&a1=' + encodeURIComponent(d.get('phone'));
+    window.location.href = u;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var d = new FormData(form);
+    if (SITE_CONFIG.formEndpoint) {
+      status.textContent = 'Sending...';
+      fetch(SITE_CONFIG.formEndpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(); goCalendly(d); })
+        .catch(function () { status.innerHTML = 'Something went wrong. Please email us at <a href="mailto:' + SITE_CONFIG.email + '">' + SITE_CONFIG.email + '</a>.'; });
+    } else {
+      var body = ['Name: ' + d.get('name'), 'Phone: ' + d.get('phone'), 'Email: ' + d.get('email'), 'Plan: ' + (d.get('plan') || '-'), 'Services: ' + (d.get('services') || '-')].join('\n');
+      window.location.href = 'mailto:' + SITE_CONFIG.email + '?subject=' + encodeURIComponent('Free profit audit: ' + d.get('name')) + '&body=' + encodeURIComponent(body);
+      setTimeout(function () { goCalendly(d); }, 800);
+    }
+  });
 })();
