@@ -47,32 +47,64 @@
   }
 })();
 
-// Pricing calculator: recommends the cheapest plan that covers the selection
+// Service picker: Off / Starter / Full per service; suggests a plan if cheaper
 (function () {
-  var wrap = document.querySelector('.calc');
+  var wrap = document.querySelector('.calc--picker');
   if (!wrap) return;
-  var items = wrap.querySelectorAll('.calc__item input');
-  var L = wrap.dataset.lehrling.split(','), G = wrap.dataset.geselle.split(',');
-  var plans = { lehrling: ['Lehrling', 599, L], geselle: ['Geselle', 1299, G], meister: ['Meister', 2499, null] };
+  var plans = JSON.parse(wrap.dataset.plans);
+  var picks = wrap.querySelectorAll('.pick');
   var totalEl = wrap.querySelector('[data-calc-total]');
   var msgEl = wrap.querySelector('[data-calc-msg]');
+  var listEl = wrap.querySelector('[data-calc-list]');
   var cta = wrap.querySelector('[data-calc-cta]');
+  var alt = wrap.querySelector('[data-calc-alt]');
   function fmt(n) { return '$' + n.toLocaleString('en-US'); }
-  function covers(list, ids) { return !list || ids.every(function (id) { return list.indexOf(id) > -1; }); }
+  function covers(plan, sel) {
+    return sel.every(function (x) { var v = plan.inc[x.id]; return v === 'full' || (x.level === 'starter' && v === 'starter'); });
+  }
   function update() {
-    var total = 0, ids = [];
-    items.forEach(function (i) { if (i.checked) { total += Number(i.value); ids.push(i.dataset.id); } });
+    var sel = [], total = 0;
+    picks.forEach(function (p) {
+      var v = p.querySelector('input:checked').value;
+      p.classList.toggle('is-on', v !== 'off');
+      if (v === 'off') return;
+      var price = v === 'full' ? Number(p.dataset.full) : 99;
+      total += price;
+      sel.push({ id: p.dataset.id, name: p.dataset.name, level: v, price: price });
+    });
     totalEl.textContent = fmt(total);
-    if (!ids.length) { msgEl.textContent = 'Select services to see your total.'; cta.textContent = 'See plans'; cta.href = '#'; return; }
-    var key = covers(L, ids) ? 'lehrling' : covers(G, ids) ? 'geselle' : 'meister';
-    var p = plans[key];
-    if (total > p[1]) {
-      msgEl.innerHTML = '<strong>' + p[0] + '</strong> covers all of this and more for ' + fmt(p[1]) + '/mo. You save <strong>' + fmt(total - p[1]) + '/mo</strong>.';
-      cta.textContent = 'Choose ' + p[0]; cta.href = 'contact.html?plan=' + key;
+    listEl.innerHTML = sel.map(function (x) {
+      return '<li><span>' + x.name + ' <em>' + (x.level === 'full' ? 'Full' : 'Starter') + '</em></span><b>' + fmt(x.price) + '</b></li>';
+    }).join('');
+    var q = sel.map(function (x) { return x.id + ':' + x.level; }).join(',');
+    cta.href = 'contact.html?plan=single&services=' + encodeURIComponent(q);
+    cta.textContent = sel.length ? 'Request these services' : 'Pick at least one service';
+    alt.hidden = true;
+    if (!sel.length) { msgEl.textContent = 'Choose Starter or Full for any service to build your selection.'; return; }
+    var plan = null;
+    for (var i = 0; i < plans.length; i++) { if (covers(plans[i], sel)) { plan = plans[i]; break; } }
+    if (plan && total > plan.price) {
+      msgEl.innerHTML = 'Tip: <strong>' + plan.name + '</strong> covers all of this and more for ' + fmt(plan.price) + '/mo. You would save <strong>' + fmt(total - plan.price) + '</strong>.';
+      alt.hidden = false; alt.textContent = 'Choose ' + plan.name + ' instead'; alt.href = 'contact.html?plan=' + plan.id;
+    } else if (plan && plan.price - total <= 400) {
+      msgEl.innerHTML = 'Only <strong>' + fmt(plan.price - total) + ' more</strong> gets you the full <strong>' + plan.name + '</strong> plan.';
+      alt.hidden = false; alt.textContent = 'See ' + plan.name; alt.href = '#';
     } else {
-      msgEl.innerHTML = 'Only <strong>' + fmt(p[1] - total) + '/mo more</strong> gets you the full <strong>' + p[0] + '</strong> plan.';
-      cta.textContent = 'Get started with these'; cta.href = 'contact.html?plan=single';
+      msgEl.textContent = 'Starters marked one-time or per session are billed once; the rest monthly.';
     }
   }
-  items.forEach(function (i) { i.addEventListener('change', update); });
+  picks.forEach(function (p) { p.querySelectorAll('input').forEach(function (i) { i.addEventListener('change', update); }); });
+  update();
+})();
+
+// Contact form: prefill from ?services=
+(function () {
+  var form = document.getElementById('audit-form');
+  if (!form) return;
+  var raw = new URLSearchParams(window.location.search).get('services');
+  if (!raw) return;
+  var names = { seo: 'Local SEO & GEO', video: 'Video content & social ads', influencers: 'Influencer partnerships', delivery: 'Delivery platform management', reviews: 'Reviews & responses', direct: 'Direct ordering website', catering: 'Catering & new channels', analytics: 'Sales & profit analytics', menu: 'Menu engineering & redesign', operations: 'Operations consulting', consulting: 'Strategy & tech consulting' };
+  var lines = raw.split(',').map(function (p) { var a = p.split(':'); return '- ' + (names[a[0]] || a[0]) + ' (' + (a[1] === 'full' ? 'Full service' : '$99 starter') + ')'; });
+  var msg = document.getElementById('message');
+  if (msg && !msg.value) msg.value = 'I would like to try:\n' + lines.join('\n');
 })();

@@ -369,3 +369,26 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--paprika); o
 .compare--tiers th:nth-child(5) { background: var(--basil); }
 .compare--tiers .lite-cell { color: var(--ink-2); font-size: .85rem; font-weight: 600; }
 @media (max-width: 960px) { .tiers { grid-template-columns: 1fr; } .tier--featured { transform: none; } }
+
+/* Service picker */
+.calc--picker { grid-template-columns: 1.5fr 1fr; max-width: 1120px; }
+.calc--picker .calc__list { grid-template-columns: 1fr; gap: 10px; }
+.pick { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.pick.is-on { border-color: var(--paprika); background: #fff8f5; }
+.pick__name strong { display: block; font-size: .98rem; }
+.pick__name span { display: block; font-size: .82rem; color: var(--muted); }
+.pick__opts { display: inline-flex; background: var(--cream-2); border-radius: 999px; padding: 3px; }
+.pick__opts label { margin: 0; cursor: pointer; }
+.pick__opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pick__opts span { display: block; padding: 7px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.pick__opts input:checked + span { background: var(--white); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.pick__opts input[value="starter"]:checked + span { background: var(--basil); color: var(--white); }
+.pick__opts input[value="full"]:checked + span { background: var(--paprika); color: var(--white); }
+.pick__opts input:focus-visible + span { outline: 2px solid var(--paprika); }
+.calc__sel { list-style: none; padding: 0; margin: 10px 0 0; max-height: 260px; overflow: auto; }
+.calc__sel li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #39352f; font-size: .9rem; color: #e7e0d5; }
+.calc__sel em { font-style: normal; color: var(--saffron); font-size: .8rem; margin-left: 4px; }
+.calc__alt { display: block; margin-top: 14px; color: var(--saffron); font-weight: 700; }
+.try { display: inline-block; margin-top: 6px; font-size: .85rem; font-weight: 700; text-decoration: none; color: var(--paprika-dark) !important; }
+@media (max-width: 760px) { .pick { grid-template-columns: 1fr; } .calc--picker { grid-template-columns: 1fr; } }
+.calc__alt[hidden] { display: none; }
