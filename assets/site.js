@@ -130,7 +130,22 @@ var SITE_CONFIG = {
 // used for everyone.
 // ---------------------------------------------------------------
 var STRIPE_LINKS = {
-  live: {},
+  live: {
+    lehrling: 'https://buy.stripe.com/9B6eV63P59W29uMbbHbo405',
+    geselle: 'https://buy.stripe.com/8x27sEadt7NU8qIfrXbo406',
+    meister: 'https://buy.stripe.com/14A8wIbhx3xEfTagw1bo407',
+    seo: 'https://buy.stripe.com/14AdR22L10lsbCU7Zvbo408',
+    video: 'https://buy.stripe.com/aFadR299p3xEcGYdjPbo409',
+    delivery: 'https://buy.stripe.com/14A4gs0CT8RYayQ3Jfbo40a',
+    reviews: 'https://buy.stripe.com/fZu3co99peci9uMbbHbo40b',
+    analytics: 'https://buy.stripe.com/8x27sEclBb068qI5Rnbo40c',
+    influencers: 'https://buy.stripe.com/14AaEQ71hc4a36oa7Dbo40d',
+    direct: 'https://buy.stripe.com/eVqdR271hb069uM4Njbo40e',
+    catering: 'https://buy.stripe.com/6oU28k2L1c4agXe3Jfbo40f',
+    menu: 'https://buy.stripe.com/eVq00c4T9fgmgXe6Vrbo40g',
+    operations: 'https://buy.stripe.com/cNicMY99pd8e36o2Fbbo40h',
+    consulting: 'https://buy.stripe.com/28E14g85lc4a0YgdjPbo40i'
+  },
   test: {
     lehrling: 'https://buy.stripe.com/test_14A8wIadtgkq6iA3Jfbo400',
     geselle: 'https://buy.stripe.com/test_4gM28k4T92tA7mEbbHbo401',
@@ -153,10 +168,10 @@ var STRIPE_LINKS = {
   try { if (q === 'test') sessionStorage.setItem('gm_stripe', 'test'); if (q === 'off') sessionStorage.removeItem('gm_stripe'); } catch (e) {}
   var testMode = false;
   try { testMode = sessionStorage.getItem('gm_stripe') === 'test'; } catch (e) {}
-  var links = Object.keys(STRIPE_LINKS.live).length ? STRIPE_LINKS.live : (testMode ? STRIPE_LINKS.test : null);
+  var links = testMode ? STRIPE_LINKS.test : (Object.keys(STRIPE_LINKS.live).length ? STRIPE_LINKS.live : null);
   window.GM_STRIPE = links;
   if (!links) return;
-  if (testMode && !Object.keys(STRIPE_LINKS.live).length) {
+  if (testMode) {
     var b = document.createElement('div');
     b.textContent = 'Stripe TEST mode: use card 4242 4242 4242 4242, any future date, any CVC.';
     b.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#f2b134;color:#1c1a17;text-align:center;padding:8px;font-weight:700;z-index:99;font-size:14px';
