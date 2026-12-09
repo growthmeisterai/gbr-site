@@ -122,3 +122,61 @@ var SITE_CONFIG = {
     }
   });
 })();
+
+// ---------------------------------------------------------------
+// STRIPE checkout links. Test links are used only when the site is
+// opened with ?stripe=test. When live links are filled in, they are
+// used for everyone.
+// ---------------------------------------------------------------
+var STRIPE_LINKS = {
+  live: {},
+  test: {
+    lehrling: 'https://buy.stripe.com/test_14A8wIadtgkq6iA3Jfbo400',
+    geselle: 'https://buy.stripe.com/test_4gM28k4T92tA7mEbbHbo401',
+    meister: 'https://buy.stripe.com/test_6oU28kfxN2tA9uMgw1bo402',
+    seo: 'https://buy.stripe.com/test_bJe14g2L17NU8qIenTbo403',
+    video: 'https://buy.stripe.com/test_28EeV699pc4a0YgbbHbo404',
+    delivery: 'https://buy.stripe.com/test_9B6eV63P59W29uMbbHbo405',
+    reviews: 'https://buy.stripe.com/test_8x27sEadt7NU8qIfrXbo406',
+    analytics: 'https://buy.stripe.com/test_14A8wIbhx3xEfTagw1bo407',
+    influencers: 'https://buy.stripe.com/test_14AdR22L10lsbCU7Zvbo408',
+    direct: 'https://buy.stripe.com/test_aFadR299p3xEcGYdjPbo409',
+    catering: 'https://buy.stripe.com/test_14A4gs0CT8RYayQ3Jfbo40a',
+    menu: 'https://buy.stripe.com/test_fZu3co99peci9uMbbHbo40b',
+    operations: 'https://buy.stripe.com/test_8x27sEclBb068qI5Rnbo40c',
+    consulting: 'https://buy.stripe.com/test_14AaEQ71hc4a36oa7Dbo40d'
+  }
+};
+(function () {
+  var q = new URLSearchParams(window.location.search).get('stripe');
+  try { if (q === 'test') sessionStorage.setItem('gm_stripe', 'test'); if (q === 'off') sessionStorage.removeItem('gm_stripe'); } catch (e) {}
+  var testMode = false;
+  try { testMode = sessionStorage.getItem('gm_stripe') === 'test'; } catch (e) {}
+  var links = Object.keys(STRIPE_LINKS.live).length ? STRIPE_LINKS.live : (testMode ? STRIPE_LINKS.test : null);
+  window.GM_STRIPE = links;
+  if (!links) return;
+  if (testMode && !Object.keys(STRIPE_LINKS.live).length) {
+    var b = document.createElement('div');
+    b.textContent = 'Stripe TEST mode: use card 4242 4242 4242 4242, any future date, any CVC.';
+    b.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#f2b134;color:#1c1a17;text-align:center;padding:8px;font-weight:700;z-index:99;font-size:14px';
+    document.body.appendChild(b);
+  }
+  document.querySelectorAll('[data-buy]').forEach(function (a) {
+    var url = links[a.dataset.buy];
+    if (!url) return;
+    a.href = url;
+    if (a.classList.contains('try')) a.textContent = 'Buy for $99 →';
+    else a.textContent = a.textContent.replace('Choose', 'Buy');
+  });
+})();
+
+// Thank-you page
+(function () {
+  var lead = document.getElementById('ty-lead');
+  if (!lead) return;
+  var labels = { lehrling: 'the Lehrling plan', geselle: 'the Geselle plan', meister: 'the Meister plan', seo: 'the Local SEO & GEO starter', video: 'the video content starter', delivery: 'the delivery platform starter', reviews: 'the reviews & responses starter', analytics: 'the profit analytics starter', influencers: 'the influencer shortlist', direct: 'the website health check', catering: 'the catering platform setup', menu: 'the menu margin review', operations: 'the operations review session', consulting: 'the strategy call' };
+  var item = new URLSearchParams(window.location.search).get('item');
+  if (labels[item]) lead.textContent = 'Thank you for choosing ' + labels[item] + '. A receipt is on its way to your inbox.';
+  var book = document.getElementById('ty-book');
+  if (book && SITE_CONFIG.calendlyUrl) book.href = SITE_CONFIG.calendlyUrl;
+})();
