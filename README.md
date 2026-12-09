@@ -19,7 +19,7 @@ Plain static HTML/CSS, no build step and no external fonts or trackers (GDPR-fri
 
 ## Publishing on GitHub Pages
 Settings → Pages → Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)`.
-The site will be live at `https://growthmeisterai.github.io/gbr-site/`. To use your own domain, add it under Settings → Pages → Custom domain.
+Live at https://www.growth-meister.com (custom domain set via the `CNAME` file; DNS at Porkbun).
 
 ## Legal entity
 Avik Chattopadhyay & Jaideep Singh GbR · Berner Weg 67b, 22393 Hamburg, Germany · growth.meister.ai@gmail.com
