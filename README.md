@@ -1,12 +1,12 @@
 # Growth Meister AI — website
 
-Website of **Avik Chattopadhyay & Jaideep Singh GbR** (Growth Meister AI): growth and profitability services for independent restaurants. The services cover delivery platform optimization (DoorDash, Uber Eats, Grubhub), menu engineering, sales and profit analytics, direct ordering websites, catering and new revenue channels, and operations consulting.
+Website of **Avik Chattopadhyay & Jaideep Singh GbR** (Growth Meister AI): growth and profitability services for independent restaurants. The services cover delivery platform optimization (DoorDash, Uber Eats, Grubhub), human-in-the-loop review responses, local SEO, menu engineering, sales and profit analytics, direct ordering websites, catering and new revenue channels, and operations consulting.
 
 ## Structure
 | File | Page |
 |---|---|
 | `index.html` | Home |
-| `services.html` | All services (with anchors `#delivery`, `#menu`, `#analytics`, `#direct`, `#catering`, `#operations`, `#consulting`) |
+| `services.html` | All services (with anchors `#delivery`, `#reviews`, `#menu`, `#analytics`, `#direct`, `#seo`, `#catering`, `#operations`, `#consulting`) |
 | `how-it-works.html` | Process |
 | `about.html` | About & team |
 | `contact.html` | Free profit audit request (opens the visitor's email app; no data stored) |
