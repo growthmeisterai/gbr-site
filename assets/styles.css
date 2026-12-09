@@ -267,3 +267,17 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--paprika); o
 
 /* Proof list stacks when placed beside text */
 .grid--2 .proof { grid-template-columns: 1fr; gap: 20px; }
+
+/* Tenets */
+.tenet { display: grid; grid-template-columns: 240px 1fr; gap: 32px; padding: 36px 0; border-top: 1px solid var(--line); }
+.tenet:first-child { border-top: 0; padding-top: 0; }
+.tenet__label h3 { font-size: 1.6rem; margin-bottom: .3em; }
+.tenet__label p { color: var(--ink-2); font-size: .98rem; }
+.tenet-head__num { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--white); background: var(--basil); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+.tenet .grid--4 { grid-template-columns: repeat(2, 1fr); }
+.tenet-head { padding: 88px 0 8px; scroll-margin-top: 80px; border-bottom: 2px solid var(--ink); }
+.tenet-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 1000px) { .tenet { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 640px) { .tenet .grid--4 { grid-template-columns: 1fr; } }
+.footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; }
+@media (max-width: 1000px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
