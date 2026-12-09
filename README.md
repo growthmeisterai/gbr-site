@@ -1,15 +1,24 @@
-# Avik Chattopadhyay & Jaideep Singh GbR
+# Growth Meister AI — website
 
-## AI Strategy & Technical Consulting
-We provide B2B strategy, technical consulting, and AI implementation services for small and medium-sized enterprises (SMEs) across Europe and North America.
+Website of **Avik Chattopadhyay & Jaideep Singh GbR** (Growth Meister AI): growth and profitability services for independent restaurants. The services cover delivery platform optimization (DoorDash, Uber Eats, Grubhub), menu engineering, sales and profit analytics, direct ordering websites, catering and new revenue channels, and operations consulting.
 
-### Core Services
-- Workflow automation and process optimization
-- Enterprise AI feature integration
-- Strategic business and tech management consulting
+## Structure
+| File | Page |
+|---|---|
+| `index.html` | Home |
+| `services.html` | All services (with anchors `#delivery`, `#menu`, `#analytics`, `#direct`, `#catering`, `#operations`, `#consulting`) |
+| `how-it-works.html` | Process |
+| `about.html` | About & team |
+| `contact.html` | Free profit audit request (opens the visitor's email app; no data stored) |
+| `impressum.html` | Impressum (§ 5 DDG) |
+| `datenschutz.html` | Datenschutzerklärung / privacy policy |
+| `assets/` | Stylesheet, script, favicon |
 
-### Contact & Legal Information
-- **Legal Entity:** Avik Chattopadhyay & Jaideep Singh GbR
-- **Address:** Berner Weg 67b, 22393 Hamburg, Germany
-- **Registration Reference:** IGN:01378507
-- **Email:** growth.meister.ai@gmail.com
+Plain static HTML/CSS, no build step and no external fonts or trackers (GDPR-friendly).
+
+## Publishing on GitHub Pages
+Settings → Pages → Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)`.
+The site will be live at `https://growthmeisterai.github.io/gbr-site/`. To use your own domain, add it under Settings → Pages → Custom domain.
+
+## Legal entity
+Avik Chattopadhyay & Jaideep Singh GbR · Berner Weg 67b, 22393 Hamburg, Germany · growth.meister.ai@gmail.com
