@@ -14,6 +14,7 @@ Website of **Avik Chattopadhyay & Jaideep Singh GbR** (Growth Meister AI): growt
 | `contact.html` | Free profit audit request (opens the visitor's email app; no data stored) |
 | `impressum.html` | Impressum (§ 5 DDG) |
 | `datenschutz.html` | Datenschutzerklärung / privacy policy |
+| `terms.html` | Terms of service (AGB) |
 | `assets/` | Stylesheet, script, favicon |
 
 Plain static HTML/CSS, no build step and no external fonts or trackers (GDPR-friendly).
