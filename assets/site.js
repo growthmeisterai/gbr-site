@@ -76,7 +76,7 @@
 var SITE_CONFIG = {
   email: 'growth.meister.ai@gmail.com',
   formEndpoint: '',
-  calendlyUrl: ''
+  calendlyUrl: 'https://calendly.com/growth-meister-ai/30min'
 };
 
 // Contact form: 3 fields -> send to Formspree -> open Calendly prefilled
@@ -102,7 +102,7 @@ var SITE_CONFIG = {
   function goCalendly(d) {
     if (!SITE_CONFIG.calendlyUrl) { status.textContent = 'Thanks! We will call or email you within one business day.'; return; }
     var u = SITE_CONFIG.calendlyUrl + (SITE_CONFIG.calendlyUrl.indexOf('?') > -1 ? '&' : '?') +
-      'name=' + encodeURIComponent(d.get('name')) + '&email=' + encodeURIComponent(d.get('email')) + '&a1=' + encodeURIComponent(d.get('phone'));
+      'name=' + encodeURIComponent(d.get('name')) + '&email=' + encodeURIComponent(d.get('email')) + '&a1=' + encodeURIComponent(d.get('phone')) + ((d.get('services') || d.get('plan')) ? '&a2=' + encodeURIComponent(d.get('services') || d.get('plan')) : '');
     window.location.href = u;
   }
 
@@ -110,15 +110,16 @@ var SITE_CONFIG = {
     e.preventDefault();
     if (!form.reportValidity()) return;
     var d = new FormData(form);
+    status.textContent = 'Opening the calendar...';
     if (SITE_CONFIG.formEndpoint) {
-      status.textContent = 'Sending...';
       fetch(SITE_CONFIG.formEndpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(); goCalendly(d); })
-        .catch(function () { status.innerHTML = 'Something went wrong. Please email us at <a href="mailto:' + SITE_CONFIG.email + '">' + SITE_CONFIG.email + '</a>.'; });
+        .catch(function () {})
+        .then(function () { goCalendly(d); });
+    } else if (SITE_CONFIG.calendlyUrl) {
+      goCalendly(d);
     } else {
       var body = ['Name: ' + d.get('name'), 'Phone: ' + d.get('phone'), 'Email: ' + d.get('email'), 'Plan: ' + (d.get('plan') || '-'), 'Services: ' + (d.get('services') || '-')].join('\n');
       window.location.href = 'mailto:' + SITE_CONFIG.email + '?subject=' + encodeURIComponent('Free profit audit: ' + d.get('name')) + '&body=' + encodeURIComponent(body);
-      setTimeout(function () { goCalendly(d); }, 800);
     }
   });
 })();
@@ -179,4 +180,10 @@ var STRIPE_LINKS = {
   if (labels[item]) lead.textContent = 'Thank you for choosing ' + labels[item] + '. A receipt is on its way to your inbox.';
   var book = document.getElementById('ty-book');
   if (book && SITE_CONFIG.calendlyUrl) book.href = SITE_CONFIG.calendlyUrl;
+})();
+
+// Direct calendar links
+(function () {
+  if (!SITE_CONFIG.calendlyUrl) return;
+  document.querySelectorAll('[data-calendly]').forEach(function (a) { a.href = SITE_CONFIG.calendlyUrl; a.target = '_blank'; a.rel = 'noopener'; });
 })();
