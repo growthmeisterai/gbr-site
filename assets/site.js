@@ -47,27 +47,30 @@
   }
 })();
 
-// Pricing calculator
+// Pricing calculator: recommends the cheapest plan that covers the selection
 (function () {
-  var items = document.querySelectorAll('.calc__item input');
-  if (!items.length) return;
-  var BUNDLE = 2499;
-  var totalEl = document.querySelector('[data-calc-total]');
-  var msgEl = document.querySelector('[data-calc-msg]');
-  var cta = document.querySelector('[data-calc-cta]');
+  var wrap = document.querySelector('.calc');
+  if (!wrap) return;
+  var items = wrap.querySelectorAll('.calc__item input');
+  var L = wrap.dataset.lehrling.split(','), G = wrap.dataset.geselle.split(',');
+  var plans = { lehrling: ['Lehrling', 599, L], geselle: ['Geselle', 1299, G], meister: ['Meister', 2499, null] };
+  var totalEl = wrap.querySelector('[data-calc-total]');
+  var msgEl = wrap.querySelector('[data-calc-msg]');
+  var cta = wrap.querySelector('[data-calc-cta]');
   function fmt(n) { return '$' + n.toLocaleString('en-US'); }
+  function covers(list, ids) { return !list || ids.every(function (id) { return list.indexOf(id) > -1; }); }
   function update() {
-    var total = 0, count = 0;
-    items.forEach(function (i) { if (i.checked) { total += Number(i.value); count++; } });
+    var total = 0, ids = [];
+    items.forEach(function (i) { if (i.checked) { total += Number(i.value); ids.push(i.dataset.id); } });
     totalEl.textContent = fmt(total);
-    if (count === 0) {
-      msgEl.textContent = 'Select services to see your total.';
-      cta.textContent = 'Get the All-In Bundle'; cta.href = 'contact.html?plan=bundle';
-    } else if (total >= BUNDLE) {
-      msgEl.innerHTML = 'The All-In Bundle gives you <strong>all 11 services</strong> for ' + fmt(BUNDLE) + '/mo. You save <strong>' + fmt(total - BUNDLE) + '/mo</strong> and get ' + (11 - count) + ' more services free.';
-      cta.textContent = 'Switch to the bundle'; cta.href = 'contact.html?plan=bundle';
+    if (!ids.length) { msgEl.textContent = 'Select services to see your total.'; cta.textContent = 'See plans'; cta.href = '#'; return; }
+    var key = covers(L, ids) ? 'lehrling' : covers(G, ids) ? 'geselle' : 'meister';
+    var p = plans[key];
+    if (total > p[1]) {
+      msgEl.innerHTML = '<strong>' + p[0] + '</strong> covers all of this and more for ' + fmt(p[1]) + '/mo. You save <strong>' + fmt(total - p[1]) + '/mo</strong>.';
+      cta.textContent = 'Choose ' + p[0]; cta.href = 'contact.html?plan=' + key;
     } else {
-      msgEl.innerHTML = 'Only <strong>' + fmt(BUNDLE - total) + '/mo more</strong> gets you all 11 services with the All-In Bundle.';
+      msgEl.innerHTML = 'Only <strong>' + fmt(p[1] - total) + '/mo more</strong> gets you the full <strong>' + p[0] + '</strong> plan.';
       cta.textContent = 'Get started with these'; cta.href = 'contact.html?plan=single';
     }
   }

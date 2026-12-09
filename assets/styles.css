@@ -346,3 +346,26 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--paprika); o
 .calc__total strong { font-family: var(--serif); font-size: 3rem; color: var(--white); }
 .calc__msg { color: #d8d1c6; min-height: 3em; }
 @media (max-width: 900px) { .calc { grid-template-columns: 1fr; } .calc__list { grid-template-columns: 1fr; } .calc__result { position: static; } }
+
+/* Tiers */
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+.tier { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.tier h3 { font-size: 2rem; margin-bottom: 6px; }
+.tier__en { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.tier .checklist { margin: 6px 0 24px; }
+.tier .checklist li { font-size: .93rem; margin-bottom: 8px; }
+.tier .btn { margin-top: auto; align-self: stretch; justify-content: center; }
+.tier--featured { border: 2px solid var(--basil); transform: translateY(-8px); box-shadow: 0 12px 36px rgba(31,77,58,.18); }
+.tier--top { border: 2px solid var(--paprika); }
+.tier__tag { position: absolute; top: -13px; left: 28px; background: var(--basil); color: var(--white); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.tier--top .tier__tag { background: var(--paprika); }
+.lite { color: var(--muted); font-size: .85em; }
+.addon--muted { color: var(--muted); font-weight: 600; font-size: .9rem; }
+.compare--tiers { min-width: 980px; }
+.compare--tiers td:nth-child(1) { width: 30%; }
+.compare--tiers td:nth-child(2) { width: 20%; }
+.compare--tiers td:nth-child(3) { width: 11%; }
+.compare--tiers td:nth-child(n+4), .compare--tiers th:nth-child(n+4) { text-align: center; width: 13%; }
+.compare--tiers th:nth-child(5) { background: var(--basil); }
+.compare--tiers .lite-cell { color: var(--ink-2); font-size: .85rem; font-weight: 600; }
+@media (max-width: 960px) { .tiers { grid-template-columns: 1fr; } .tier--featured { transform: none; } }
