@@ -7,6 +7,7 @@ Website of **Avik Chattopadhyay & Jaideep Singh GbR** (Growth Meister AI): growt
 |---|---|
 | `index.html` | Home |
 | `services.html` | All services (with anchors `#delivery`, `#reviews`, `#menu`, `#analytics`, `#direct`, `#seo`, `#video`, `#influencers`, `#catering`, `#operations`, `#consulting`) |
+| `case-studies.html` | Case studies (Lotus Cuisine of India, Lotus Market, Café Leila) |
 | `how-it-works.html` | Process |
 | `about.html` | About & team |
 | `pricing.html` | Pricing: Lehrling $599, Geselle $1,299, Meister $2,499 (+$600/mo per extra location), à la carte from $99, plan calculator |

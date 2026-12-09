@@ -508,3 +508,49 @@ input::placeholder { color: #8a95ab; }
 .section--cta { padding-bottom: 0; }
 .grid--2 { align-items: start; }
 .grid--2.proof-like { align-items: stretch; }
+
+/* ---------- Case studies ---------- */
+.split-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+.split-head h2 { margin: 0; max-width: 640px; }
+.cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.case { display: flex; flex-direction: column; gap: 10px; padding: 36px; border-radius: var(--radius-lg); text-decoration: none; min-height: 300px; transition: transform .2s ease; color: var(--ink); }
+.case:hover { transform: translateY(-3px); color: inherit; }
+.case__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: auto; }
+.case__tags span { font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.case__tags--light span { background: var(--panel); color: var(--ink); }
+.case__num { font-size: clamp(3.4rem, 7vw, 5.4rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; margin-top: 40px; }
+.case p { margin: 0; max-width: 420px; font-size: 1.05rem; }
+.case__more { margin-top: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.case__more::after { content: ""; width: 26px; height: 26px; border-radius: 50%; background: currentColor; -webkit-mask: var(--arrow-w) center/12px no-repeat, linear-gradient(#000,#000); -webkit-mask-composite: xor; mask: var(--arrow-w) center/12px no-repeat exclude, linear-gradient(#000,#000); }
+.case--navy { background: var(--dark); color: #e9ecf6; } .case--navy .case__num { color: var(--white); }
+.case--green { background: linear-gradient(135deg, #15af85, #0cc17e); color: #05291f; } .case--green .case__tags span { background: rgba(255,255,255,.35); }
+.case--light { background: var(--panel); } .case--light .case__tags span { background: var(--white); }
+.case--teal { background: var(--teal); color: #d9ecea; } .case--teal .case__num { color: var(--lime); }
+@media (max-width: 760px) { .cases { grid-template-columns: 1fr; } .case { padding: 28px; min-height: 240px; } }
+
+.proof--stack { grid-template-columns: 1fr; gap: 16px; }
+.proof--stack div { background: var(--white); border-radius: 20px; padding: 22px 24px; }
+.proof--stack strong { font-size: 1.4rem; letter-spacing: -0.02em; }
+.proof--stack span { margin: 4px 0 0; max-width: none; }
+
+/* Channel shift mini-chart */
+.shift { margin-bottom: 28px; display: grid; gap: 10px; max-width: 420px; }
+.shift__row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; font-size: .85rem; font-weight: 600; color: var(--ink-2); }
+.shift__row i { display: block; height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--c) var(--w), rgba(255,255,255,.6) var(--w)); }
+
+/* Study detail */
+.study { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; padding: 88px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
+.study:last-child { border-bottom: 0; }
+.study__meta h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 600; margin: 18px 0 6px; }
+.study__where { color: var(--muted); }
+.study__result { margin-top: 28px; border-radius: var(--radius); padding: 28px; }
+.study__result strong { display: block; font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.study__result span { display: block; margin-top: 8px; font-weight: 500; }
+.study__result--green { background: linear-gradient(135deg, #15af85, #0cc17e); color: #05291f; }
+.study__result--navy { background: var(--dark); color: #e9ecf6; }
+.study__result--light { background: var(--panel); }
+.study__result--teal { background: var(--teal); color: #d9ecea; } .study__result--teal strong { color: var(--lime); }
+.study__body h3 { font-size: 1.15rem; margin: 28px 0 10px; }
+.study__body h3:first-child { margin-top: 0; }
+.study__body p { color: var(--ink-2); }
+@media (max-width: 900px) { .study { grid-template-columns: 1fr; gap: 24px; padding: 56px 0; } }
