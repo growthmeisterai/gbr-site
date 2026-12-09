@@ -9,9 +9,34 @@
 <meta property="og:description" content="Datenschutzerklärung (privacy policy) of Avik Chattopadhyay & Jaideep Singh GbR for the Growth Meister AI website.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.png" type="image/png">
+<meta name="robots" content="noindex, nofollow">
+<script>
+/* Private preview gate: full site only for visitors who opened the private link. */
+(function(){
+  var KEY='gm-y5ah7qrw', PUBLIC=['impressum.html','datenschutz.html','404.html'];
+  var page=(location.pathname.split('/').pop()||'index.html');
+  var ok=false;
+  try{
+    var q=new URLSearchParams(location.search).get('access');
+    if(q===KEY){localStorage.setItem('gm_access',KEY);}
+    if(q==='lock'){localStorage.removeItem('gm_access');}
+    ok=localStorage.getItem('gm_access')===KEY;
+  }catch(e){ok=new URLSearchParams(location.search).get('access')===KEY;}
+  if(!ok && PUBLIC.indexOf(page)===-1){document.documentElement.className+=' is-locked';}
+})();
+</script>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+<div class="locked-page" aria-live="polite">
+  <div class="locked-page__inner">
+    <img src="assets/logo-mark.png" alt="" width="110" height="80">
+    <p class="locked-page__name">Growth <span>Meister</span> <b>AI</b></p>
+    <h1>Hand it over. <span class="grad">Watch it grow.</span></h1>
+    <p>Our new website is launching soon. To talk to us about growing your restaurant, email <a href="mailto:growth.meister.ai@gmail.com">growth.meister.ai@gmail.com</a>.</p>
+    <p class="locked-page__legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container nav">
