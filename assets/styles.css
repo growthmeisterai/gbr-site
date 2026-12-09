@@ -566,3 +566,10 @@ input::placeholder { color: #8a95ab; }
 .locked-page h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
 .locked-page p { color: var(--muted); font-size: 1.1rem; }
 .locked-page__legal { margin-top: 32px; font-size: .9rem !important; }
+.cases--5 { grid-template-columns: repeat(6, 1fr); }
+.cases--5 .case { grid-column: span 2; min-height: 280px; }
+.cases--5 .case:nth-child(-n+2) { grid-column: span 3; min-height: 320px; }
+.cases--5 .case:nth-child(n+3) .case__num { font-size: clamp(2.8rem, 5vw, 4rem); }
+@media (max-width: 1000px) { .cases--5 { grid-template-columns: 1fr 1fr; } .cases--5 .case, .cases--5 .case:nth-child(-n+2) { grid-column: span 1; } .cases--5 .case:last-child { grid-column: span 2; } }
+@media (max-width: 760px) { .cases--5 { grid-template-columns: 1fr; } .cases--5 .case, .cases--5 .case:last-child { grid-column: span 1; } }
+.study__result strong { white-space: nowrap; }
