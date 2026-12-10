@@ -17,7 +17,6 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     el.textContent = new Date().getFullYear();
   });
 
-  // Contact form: see SITE_CONFIG at the bottom of this file
 })();
 
 // Service picker: Off / Starter / Full per service; suggests a plan if cheaper
@@ -50,7 +49,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
       return '<li><span>' + x.name + ' <em>' + (x.level === 'full' ? 'Full' : 'Starter') + '</em></span><b>' + fmt(x.price) + '</b></li>';
     }).join('');
     var q = sel.map(function (x) { return x.id + ':' + x.level; }).join(',');
-    cta.href = 'contact.html?plan=single&services=' + encodeURIComponent(q);
+    cta.href = withCampaignTags('contact.html?plan=single&services=' + encodeURIComponent(q));
     cta.textContent = sel.length ? 'Request these services' : 'Pick at least one service';
     alt.hidden = true;
     if (!sel.length) { msgEl.textContent = 'Choose Starter or Full for any service to build your selection.'; return; }
@@ -58,7 +57,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     for (var i = 0; i < plans.length; i++) { if (covers(plans[i], sel)) { plan = plans[i]; break; } }
     if (plan && total > plan.price) {
       msgEl.innerHTML = 'Tip: <strong>' + plan.name + '</strong> covers all of this and more for ' + fmt(plan.price) + '/mo. You would save <strong>' + fmt(total - plan.price) + '</strong>.';
-      alt.hidden = false; alt.textContent = 'Choose ' + plan.name + ' instead'; alt.href = 'contact.html?plan=' + plan.id;
+      alt.hidden = false; alt.textContent = 'Choose ' + plan.name + ' instead'; alt.href = withCampaignTags('contact.html?plan=' + plan.id);
     } else if (plan && plan.price - total <= 400) {
       msgEl.innerHTML = 'Only <strong>' + fmt(plan.price - total) + ' more</strong> gets you the full <strong>' + plan.name + '</strong> plan.';
       alt.hidden = false; alt.textContent = 'See ' + plan.name; alt.href = '#';
@@ -70,22 +69,14 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   update();
 })();
 
-// ---------------------------------------------------------------
-// SITE_CONFIG: paste your links here.
-//   formEndpoint: Formspree form URL, e.g. https://formspree.io/f/abcdwxyz
-//   calendlyUrl:  Calendly event link, e.g. https://calendly.com/growth-meister/audit
-// Leave empty and the form falls back to opening an email.
-// ---------------------------------------------------------------
 var SITE_CONFIG = {
-  email: 'growth.meister.ai@gmail.com',
-  formEndpoint: '',
   calendlyUrl: 'https://calendly.com/growth-meister-ai/30min'
 };
 
-// Contact form: 3 fields -> send to Formspree -> open Calendly prefilled
+// Keep pricing selections visible and pass them to the booking page.
 (function () {
-  var form = document.getElementById('audit-form');
-  if (!form) return;
+  var booking = document.getElementById('profit-review-calendar');
+  if (!booking) return;
   var params = new URLSearchParams(window.location.search);
   var names = { seo: 'Local SEO & GEO', video: 'Video content & social ads', influencers: 'Influencer partnerships', delivery: 'Delivery platform management', reviews: 'Reviews & responses', direct: 'Direct ordering website', catering: 'Catering & new channels', analytics: 'Sales & profit analytics', menu: 'Menu engineering & redesign', operations: 'Operations consulting', consulting: 'Strategy & tech consulting' };
   var planNames = { lehrling: 'Lehrling ($599/mo)', geselle: 'Geselle ($1,299/mo)', meister: 'Meister ($2,499/mo)', single: 'Individual services' };
@@ -93,38 +84,14 @@ var SITE_CONFIG = {
   var services = (params.get('services') || '').split(',').filter(Boolean).map(function (x) {
     var a = x.split(':'); return (names[a[0]] || a[0]) + ' (' + (a[1] === 'full' ? 'Full' : '$99 starter') + ')';
   }).join('; ');
-  document.getElementById('plan').value = planNames[plan] || '';
-  document.getElementById('services').value = services;
-  var selEl = document.getElementById('form-selection');
-  if (services || planNames[plan] && plan !== 'single') {
-    selEl.hidden = false;
-    selEl.textContent = 'Your selection: ' + (services || planNames[plan]);
-  }
-  var status = document.getElementById('form-status');
-
-  function goCalendly(d) {
-    if (!SITE_CONFIG.calendlyUrl) { status.textContent = 'Thanks! We will call or email you within one business day.'; return; }
-    var u = SITE_CONFIG.calendlyUrl + (SITE_CONFIG.calendlyUrl.indexOf('?') > -1 ? '&' : '?') +
-      'name=' + encodeURIComponent(d.get('name')) + '&email=' + encodeURIComponent(d.get('email')) + '&a1=' + encodeURIComponent(d.get('phone')) + ((d.get('services') || d.get('plan')) ? '&a2=' + encodeURIComponent(d.get('services') || d.get('plan')) : '');
-    window.location.href = u;
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    var d = new FormData(form);
-    status.textContent = 'Opening the calendar...';
-    if (SITE_CONFIG.formEndpoint) {
-      fetch(SITE_CONFIG.formEndpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
-        .catch(function () {})
-        .then(function () { goCalendly(d); });
-    } else if (SITE_CONFIG.calendlyUrl) {
-      goCalendly(d);
-    } else {
-      var body = ['Name: ' + d.get('name'), 'Phone: ' + d.get('phone'), 'Email: ' + d.get('email'), 'Plan: ' + (d.get('plan') || '-'), 'Services: ' + (d.get('services') || '-')].join('\n');
-      window.location.href = 'mailto:' + SITE_CONFIG.email + '?subject=' + encodeURIComponent('Free profit audit: ' + d.get('name')) + '&body=' + encodeURIComponent(body);
-    }
-  });
+  var selection = services || (plan !== 'single' && planNames[plan]);
+  if (!selection) return;
+  var label = document.getElementById('booking-selection');
+  label.hidden = false;
+  label.textContent = 'Your selection: ' + selection;
+  var url = new URL(booking.href);
+  url.searchParams.set('a2', selection);
+  booking.href = url.href;
 })();
 
 // ---------------------------------------------------------------
@@ -173,5 +140,29 @@ var STRIPE_LINKS = {
 // Direct calendar links
 (function () {
   if (!SITE_CONFIG.calendlyUrl) return;
-  document.querySelectorAll('[data-calendly]').forEach(function (a) { a.href = SITE_CONFIG.calendlyUrl; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-calendly]').forEach(function (a) {
+    if (a.id === 'profit-review-calendar') return;
+    a.href = SITE_CONFIG.calendlyUrl;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
 })();
+
+// Carry campaign labels to subsequent pages and Calendly without browser storage.
+function withCampaignTags(href) {
+  var url = new URL(href, window.location.href);
+  var params = new URLSearchParams(window.location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
+    var value = params.get(key);
+    if (value && !url.searchParams.has(key)) url.searchParams.set(key, value);
+  });
+  return url.href;
+}
+
+document.querySelectorAll('a[href]').forEach(function (link) {
+  if (link.getAttribute('href').startsWith('#')) return;
+  var url = new URL(link.href);
+  var internalPage = url.origin === window.location.origin &&
+    (url.pathname.endsWith('.html') || url.pathname.endsWith('/'));
+  if (internalPage || link.hasAttribute('data-calendly')) link.href = withCampaignTags(link.href);
+});
