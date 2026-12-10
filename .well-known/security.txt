@@ -1,0 +1,4 @@
+Contact: mailto:growth.meister.ai@gmail.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en, de
+Canonical: https://www.growth-meister.com/.well-known/security.txt

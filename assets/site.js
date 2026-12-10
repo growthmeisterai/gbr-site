@@ -1,3 +1,6 @@
+// Clickjacking protection: never render inside someone else's frame
+if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
+
 // Mobile nav toggle
 (function () {
   var btn = document.querySelector('.nav__toggle');
@@ -125,9 +128,7 @@ var SITE_CONFIG = {
 })();
 
 // ---------------------------------------------------------------
-// STRIPE checkout links. Test links are used only when the site is
-// opened with ?stripe=test. When live links are filled in, they are
-// used for everyone.
+// STRIPE live checkout links (public by design: anyone may open a checkout page).
 // ---------------------------------------------------------------
 var STRIPE_LINKS = {
   live: {
@@ -145,38 +146,10 @@ var STRIPE_LINKS = {
     menu: 'https://buy.stripe.com/eVq00c4T9fgmgXe6Vrbo40g',
     operations: 'https://buy.stripe.com/cNicMY99pd8e36o2Fbbo40h',
     consulting: 'https://buy.stripe.com/28E14g85lc4a0YgdjPbo40i'
-  },
-  test: {
-    lehrling: 'https://buy.stripe.com/test_14A8wIadtgkq6iA3Jfbo400',
-    geselle: 'https://buy.stripe.com/test_4gM28k4T92tA7mEbbHbo401',
-    meister: 'https://buy.stripe.com/test_6oU28kfxN2tA9uMgw1bo402',
-    seo: 'https://buy.stripe.com/test_bJe14g2L17NU8qIenTbo403',
-    video: 'https://buy.stripe.com/test_28EeV699pc4a0YgbbHbo404',
-    delivery: 'https://buy.stripe.com/test_9B6eV63P59W29uMbbHbo405',
-    reviews: 'https://buy.stripe.com/test_8x27sEadt7NU8qIfrXbo406',
-    analytics: 'https://buy.stripe.com/test_14A8wIbhx3xEfTagw1bo407',
-    influencers: 'https://buy.stripe.com/test_eVqdR271hb069uM4Njbo40e',
-    direct: 'https://buy.stripe.com/test_6oU28k2L1c4agXe3Jfbo40f',
-    catering: 'https://buy.stripe.com/test_eVq00c4T9fgmgXe6Vrbo40g',
-    menu: 'https://buy.stripe.com/test_cNicMY99pd8e36o2Fbbo40h',
-    operations: 'https://buy.stripe.com/test_28E14g85lc4a0YgdjPbo40i',
-    consulting: 'https://buy.stripe.com/test_7sY7sE1GX4BIgXecfLbo40j'
   }
 };
 (function () {
-  var q = new URLSearchParams(window.location.search).get('stripe');
-  try { if (q === 'test') sessionStorage.setItem('gm_stripe', 'test'); if (q === 'off') sessionStorage.removeItem('gm_stripe'); } catch (e) {}
-  var testMode = false;
-  try { testMode = sessionStorage.getItem('gm_stripe') === 'test'; } catch (e) {}
-  var links = testMode ? STRIPE_LINKS.test : (Object.keys(STRIPE_LINKS.live).length ? STRIPE_LINKS.live : null);
-  window.GM_STRIPE = links;
-  if (!links) return;
-  if (testMode) {
-    var b = document.createElement('div');
-    b.textContent = 'Stripe TEST mode: use card 4242 4242 4242 4242, any future date, any CVC.';
-    b.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#f2b134;color:#1c1a17;text-align:center;padding:8px;font-weight:700;z-index:99;font-size:14px';
-    document.body.appendChild(b);
-  }
+  var links = STRIPE_LINKS.live;
   document.querySelectorAll('[data-buy]').forEach(function (a) {
     var url = links[a.dataset.buy];
     if (!url) return;
