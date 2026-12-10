@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pricing | Growth Meister AI</title>
-<meta name="description" content="Three plans: Lehrling $599, Geselle $1,299 and Meister $2,499 per month. Or try any single service from $99. Transparent pricing, no long-term contract.">
-<meta property="og:title" content="Pricing | Growth Meister AI">
-<meta property="og:description" content="Three plans: Lehrling $599, Geselle $1,299 and Meister $2,499 per month. Or try any single service from $99. Transparent pricing, no long-term contract.">
+<title>$99 Starter Services &amp; Monthly Plans | Growth Meister AI</title>
+<meta name="description" content="Choose $99 monthly starter services for your restaurant or grocery store. Compare bundles and full-service options when you need more.">
+<meta property="og:title" content="$99 Starter Services &amp; Monthly Plans | Growth Meister AI">
+<meta property="og:description" content="Choose $99 monthly starter services for your restaurant or grocery store. Compare bundles and full-service options when you need more.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
@@ -32,16 +32,91 @@
   </div>
 </header>
 <main id="main">
-<section class="page-head">
+<section class="page-head starter-head">
   <div class="container">
-    <span class="eyebrow">Pricing</span>
-    <h1>From apprentice to Meister.</h1>
-    <p class="lead">Three plans named after the German craft tradition, where every Meister starts as a Lehrling. Or try any single service from $99. Every plan and service is a monthly subscription. Cancel anytime.</p>
+    <h1>Pick the help you need for $99 each</h1>
+    <p class="lead">$99 per service, per month, per location. Choose any combination. Cancel anytime.</p>
+    <p><a href="#plans">See bundles and full-service pricing</a></p>
   </div>
 </section>
-
-<section class="section section--tight">
-  <div class="container">
+<section class="section section--tight" id="calculator">
+  <div class="container starter-layout">
+    <div>
+      <h2>Starter services</h2>
+      <div class="starter-grid">
+          <article class="card starter-card">
+            <h3>Sales &amp; profit snapshot</h3>
+            <p>Monthly profit-by-channel summary.</p>
+            <button class="starter-add" type="button" data-starter="analytics" aria-pressed="false" aria-label="Add Sales &amp; profit snapshot to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Ordering website checkup</h3>
+            <p>Monthly website health check + Google ordering link upkeep.</p>
+            <button class="starter-add" type="button" data-starter="direct" aria-pressed="false" aria-label="Add Ordering website checkup to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Short video editing</h3>
+            <p>4 short videos edited from your own footage.</p>
+            <button class="starter-add" type="button" data-starter="video" aria-pressed="false" aria-label="Add Short video editing to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Delivery app management</h3>
+            <p>Listing upkeep + promo management on up to 3 platforms.</p>
+            <button class="starter-add" type="button" data-starter="delivery" aria-pressed="false" aria-label="Add Delivery app management to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Google Business Profile upkeep</h3>
+            <p>Google Business Profile management + monthly posts.</p>
+            <button class="starter-add" type="button" data-starter="seo" aria-pressed="false" aria-label="Add Google Business Profile upkeep to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Reviews &amp; responses</h3>
+            <p>Human-written replies to up to 60 reviews.</p>
+            <button class="starter-add" type="button" data-starter="reviews" aria-pressed="false" aria-label="Add Reviews &amp; responses to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Menu engineering &amp; redesign</h3>
+            <p>Monthly item margin review with top 5 recommendations.</p>
+            <button class="starter-add" type="button" data-starter="menu" aria-pressed="false" aria-label="Add Menu engineering &amp; redesign to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Catering &amp; new channels</h3>
+            <p>Setup and monthly upkeep on one catering platform.</p>
+            <button class="starter-add" type="button" data-starter="catering" aria-pressed="false" aria-label="Add Catering &amp; new channels to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Influencer partnerships</h3>
+            <p>5 new vetted local creators shortlisted every month.</p>
+            <button class="starter-add" type="button" data-starter="influencers" aria-pressed="false" aria-label="Add Influencer partnerships to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Operations consulting</h3>
+            <p>1-hour remote process review every month.</p>
+            <button class="starter-add" type="button" data-starter="operations" aria-pressed="false" aria-label="Add Operations consulting to cart">Add to cart</button>
+          </article>
+          <article class="card starter-card">
+            <h3>Strategy &amp; tech consulting</h3>
+            <p>1-hour strategy call every month.</p>
+            <button class="starter-add" type="button" data-starter="consulting" aria-pressed="false" aria-label="Add Strategy &amp; tech consulting to cart">Add to cart</button>
+          </article>
+      </div>
+    </div>
+    <aside class="starter-cart card" id="starter-cart" aria-labelledby="cart-heading">
+      <h2 id="cart-heading">Your cart</h2>
+      <p id="cart-empty">Add a starter service to get going.</p>
+      <ul id="cart-items"></ul>
+      <p class="starter-total"><strong id="cart-total" aria-live="polite">$0</strong><span>/month</span></p>
+      <p class="form__note" id="cart-note" hidden></p>
+      <a class="btn btn--primary" id="cart-action" hidden></a>
+    </aside>
+    <a class="btn btn--primary starter-cart-jump" href="#starter-cart" id="cart-jump" hidden>View cart</a>
+    <noscript><p>To arrange a starter service, <a href="contact.html">contact us</a>.</p></noscript>
+  </div>
+</section>
+<section class="section section--alt" id="plans">
+  <div class="container faq starter-plans">
+    <details>
+      <summary>Compare monthly bundles from $599</summary>
     <div class="tiers">
       <article class="tier">
         
@@ -75,19 +150,11 @@
         <a class="btn btn--primary" href="contact.html?plan=meister" data-buy="meister">Choose Meister</a>
       </article>
     </div>
-    <p class="form__note center" style="margin-top:20px">All prices are monthly subscriptions, cancel anytime. Pay by card, Apple Pay, Google Pay or ACH bank transfer. Ad spend and influencer fees are paid directly by you. <a href="#faq">See FAQ</a>.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="center" style="margin-bottom:40px">
-      <span class="eyebrow">À la carte &amp; compare</span>
-      <h2>Every service, priced individually</h2>
-      <p class="lead">Not ready for a plan? Try any service with a $99 starter, or buy the full service on its own. The plans bundle them at a much lower price.</p>
-    </div>
-    <div class="table-wrap">
-      <table class="compare compare--alacarte compare--tiers">
+    </details>
+    <details>
+      <summary>See full-service pricing</summary>
+      <div class="starter-table" tabindex="0" role="region" aria-label="Full-service pricing comparison">
+<table class="compare compare--alacarte compare--tiers">
         <thead><tr><th>Service</th><th>Starter<br><span>try it</span></th><th>Full service<br><span>on its own</span></th><th>Lehrling<br><span>$599/mo</span></th><th>Geselle<br><span>$1,299/mo</span></th><th>Meister<br><span>$2,499/mo</span></th></tr></thead>
         <tbody>
           <tr class="compare__group"><td colspan="6">Get discovered</td></tr>
@@ -162,117 +229,8 @@
           <tr class="compare__total"><td>Monthly price</td><td></td><td><s>$4,389</s></td><td><strong>$599</strong></td><td><strong>$1,299</strong></td><td><strong>$2,499</strong></td></tr>
         </tbody>
       </table>
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt" id="calculator">
-  <div class="container">
-    <div class="center" style="margin-bottom:40px">
-      <span class="eyebrow">Pick &amp; try</span>
-      <h2>Pick exactly the services you want</h2>
-      <p class="lead">Try any service with a $99 starter, go full on the ones you need, and send us your selection. If a plan would save you money, we'll tell you.</p>
-    </div>
-    <div class="calc calc--picker" data-plans='[{"id": "lehrling", "name": "Lehrling", "price": 599, "inc": {"delivery": "full", "reviews": "full", "seo": "starter", "analytics": "starter"}}, {"id": "geselle", "name": "Geselle", "price": 1299, "inc": {"delivery": "full", "reviews": "full", "seo": "full", "analytics": "full", "menu": "full", "catering": "full", "consulting": "starter"}}, {"id": "meister", "name": "Meister", "price": 2499, "inc": {"seo": "full", "video": "full", "influencers": "full", "delivery": "full", "reviews": "full", "direct": "full", "catering": "full", "analytics": "full", "menu": "full", "operations": "full", "consulting": "full"}}]'>
-      <div class="calc__list">
-          <div class="pick" data-id="seo" data-full="399" data-name="Local SEO & GEO">
-            <div class="pick__name"><strong>Local SEO &amp; GEO</strong><span>Starter: Google Business Profile management + monthly posts</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Local SEO & GEO">
-              <label><input type="radio" name="pick-seo" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-seo" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-seo" value="full"><span>Full $399</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="video" data-full="799" data-name="Video content & social ads">
-            <div class="pick__name"><strong>Video content &amp; social ads</strong><span>Starter: 4 short videos edited from your own footage</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Video content & social ads">
-              <label><input type="radio" name="pick-video" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-video" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-video" value="full"><span>Full $799</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="influencers" data-full="399" data-name="Influencer partnerships">
-            <div class="pick__name"><strong>Influencer partnerships</strong><span>Starter: 5 new vetted local creators shortlisted every month</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Influencer partnerships">
-              <label><input type="radio" name="pick-influencers" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-influencers" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-influencers" value="full"><span>Full $399</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="delivery" data-full="499" data-name="Delivery platform management">
-            <div class="pick__name"><strong>Delivery platform management</strong><span>Starter: Listing upkeep + promo management on up to 3 platforms</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Delivery platform management">
-              <label><input type="radio" name="pick-delivery" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-delivery" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-delivery" value="full"><span>Full $499</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="reviews" data-full="199" data-name="Reviews & responses">
-            <div class="pick__name"><strong>Reviews &amp; responses</strong><span>Starter: Human-written replies to up to 60 reviews</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Reviews & responses">
-              <label><input type="radio" name="pick-reviews" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-reviews" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-reviews" value="full"><span>Full $199</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="direct" data-full="399" data-name="Direct ordering website">
-            <div class="pick__name"><strong>Direct ordering website</strong><span>Starter: Monthly website health check + Google ordering link upkeep</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Direct ordering website">
-              <label><input type="radio" name="pick-direct" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-direct" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-direct" value="full"><span>Full $399</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="catering" data-full="299" data-name="Catering & new channels">
-            <div class="pick__name"><strong>Catering &amp; new channels</strong><span>Starter: Setup and monthly upkeep on one catering platform</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Catering & new channels">
-              <label><input type="radio" name="pick-catering" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-catering" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-catering" value="full"><span>Full $299</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="analytics" data-full="299" data-name="Sales & profit analytics">
-            <div class="pick__name"><strong>Sales &amp; profit analytics</strong><span>Starter: Monthly profit-by-channel summary</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Sales & profit analytics">
-              <label><input type="radio" name="pick-analytics" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-analytics" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-analytics" value="full"><span>Full $299</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="menu" data-full="399" data-name="Menu engineering & redesign">
-            <div class="pick__name"><strong>Menu engineering &amp; redesign</strong><span>Starter: Monthly item margin review with top 5 recommendations</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Menu engineering & redesign">
-              <label><input type="radio" name="pick-menu" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-menu" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-menu" value="full"><span>Full $399</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="operations" data-full="399" data-name="Operations consulting">
-            <div class="pick__name"><strong>Operations consulting</strong><span>Starter: 1-hour remote process review every month</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Operations consulting">
-              <label><input type="radio" name="pick-operations" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-operations" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-operations" value="full"><span>Full $399</span></label>
-            </div>
-          </div>
-          <div class="pick" data-id="consulting" data-full="299" data-name="Strategy & tech consulting">
-            <div class="pick__name"><strong>Strategy &amp; tech consulting</strong><span>Starter: 1-hour strategy call every month</span></div>
-            <div class="pick__opts" role="radiogroup" aria-label="Strategy & tech consulting">
-              <label><input type="radio" name="pick-consulting" value="off" checked><span>Off</span></label>
-              <label><input type="radio" name="pick-consulting" value="starter"><span>Starter $99</span></label>
-              <label><input type="radio" name="pick-consulting" value="full"><span>Full $299</span></label>
-            </div>
-          </div>
       </div>
-      <div class="calc__result" aria-live="polite">
-        <p class="calc__label">Your selection</p>
-        <ul class="calc__sel" data-calc-list></ul>
-        <p class="calc__total"><strong data-calc-total>$0</strong><span>/month</span></p>
-        <p class="calc__msg" data-calc-msg>Select services to see your total.</p>
-        <a class="btn btn--primary" href="contact.html" data-calc-cta>Request these services</a>
-        <a class="calc__alt" href="#" data-calc-alt hidden></a>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 
