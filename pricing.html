@@ -12,7 +12,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://www.growth-meister.com/pricing.html">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=pricing-tabs-1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,14 +32,20 @@
   </div>
 </header>
 <main id="main">
-<section class="page-head starter-head">
+<div class="container pricing-nav" id="pricing-options">
+  <nav aria-label="Pricing options">
+    <a id="individual-tab" href="#calculator">Individual Services</a>
+    <a id="bundles-tab" href="#plans">Service Bundles</a>
+  </nav>
+</div>
+<section id="calculator" class="pricing-panel">
+<div class="page-head starter-head">
   <div class="container">
     <h1>Start with DoorDash for $99/month</h1>
     <p class="lead">Try a month of DoorDash listing and promotion management for under $5 a day. Billed at $99/month per location. Cancel anytime.</p>
-    <p><a href="#plans">See bundles and full-service pricing</a></p>
   </div>
-</section>
-<section class="section section--tight" id="calculator">
+</div>
+<div class="section section--tight">
   <div class="container starter-layout">
     <div>
       <h2>Delivery plans</h2>
@@ -124,11 +130,12 @@
     <a class="btn btn--primary starter-cart-jump" href="#starter-cart" id="cart-jump" hidden>View cart</a>
     <noscript><p>To arrange a starter service, <a href="contact.html">contact us</a>.</p></noscript>
   </div>
+</div>
 </section>
-<section class="section section--alt" id="plans">
-  <div class="container faq starter-plans">
-    <details>
-      <summary>Compare monthly bundles from $599</summary>
+<section class="section section--tight pricing-panel" id="plans">
+  <div class="container starter-plans">
+    <h2>Monthly service bundles</h2>
+    <p class="lead">Choose how much you want us to run, from delivery and reviews to your own ordering website and marketing.</p>
     <div class="tiers">
       <article class="tier">
         
@@ -137,7 +144,7 @@
 
         <p class="price"><strong>$599</strong><span>/month</span></p>
         <p class="addon addon--muted">per location</p>
-        <p class="price-card__desc">The essentials to stop leaking money on delivery apps and start answering every guest.</p>
+        <p class="price-card__desc">For owners who want someone to run delivery apps and respond to customer reviews. We also maintain your Google Business Profile and share a monthly snapshot of what you keep from each sales channel.</p>
         <ul class="checklist"><li>Delivery platform management</li><li>Reviews &amp; responses</li><li>Local SEO &amp; GEO <span class="lite">(starter)</span></li><li>Sales &amp; profit analytics <span class="lite">(starter)</span></li></ul>
         <a class="btn btn--ghost" href="contact.html?plan=lehrling" data-buy="lehrling">Choose Lehrling</a>
       </article>      <article class="tier tier--featured">
@@ -147,8 +154,8 @@
 
         <p class="price"><strong>$1,299</strong><span>/month</span></p>
         <p class="addon addon--muted">per location</p>
-        <p class="price-card__desc">Grow on every channel and know exactly what you earn: SEO and GEO, menu engineering, catering and a live profit dashboard.</p>
-        <ul class="checklist"><li><strong>Everything in Lehrling, plus:</strong></li><li>Local SEO &amp; GEO</li><li>Catering &amp; new channels</li><li>Sales &amp; profit analytics</li><li>Menu engineering &amp; redesign</li><li>Strategy &amp; tech consulting <span class="lite">(starter)</span></li></ul>
+        <p class="price-card__desc">For businesses ready to grow beyond delivery. We improve local search visibility, help launch catering, and use a live profit dashboard to guide menu and pricing changes.</p>
+        <ul class="checklist"><li><strong>Builds on Lehrling with:</strong></li><li>Full local search and listing optimization</li><li>Catering setup and new sales channels</li><li>Live profit dashboard and monthly insights call</li><li>Menu pricing, item analysis and redesign</li><li>Monthly strategy call</li></ul>
         <a class="btn btn--primary" href="contact.html?plan=geselle" data-buy="geselle">Choose Geselle</a>
       </article>      <article class="tier tier--top">
         <span class="tier__tag">Best value</span>
@@ -157,14 +164,14 @@
 
         <p class="price"><strong>$2,499</strong><span>/month</span></p>
         <p class="addon">+ $600/month per additional location</p>
-        <p class="price-card__desc">Every service, fully run for you: video and social ads, influencers, your own ordering website and operations consulting.</p>
-        <ul class="checklist"><li><strong>Everything in Geselle, plus:</strong></li><li>Video content &amp; social ads</li><li>Influencer partnerships</li><li>Direct ordering website</li><li>Operations consulting</li><li>Full strategy &amp; tech consulting</li></ul>
+        <p class="price-card__desc">For owners who want one team to run marketing and direct ordering. We build and maintain your ordering site, produce social content, manage ads and creator partnerships, and help improve day-to-day operations.</p>
+        <ul class="checklist"><li><strong>Builds on Geselle with:</strong></li><li>Video production, social posting and paid ad management</li><li>Local creator partnerships</li><li>Direct ordering website, plus email and SMS campaigns</li><li>Hands-on operations consulting</li><li>Ongoing strategy and technology advice</li></ul>
         <a class="btn btn--primary" href="contact.html?plan=meister" data-buy="meister">Choose Meister</a>
       </article>
     </div>
-    </details>
+    <div class="faq">
     <details>
-      <summary>See full-service pricing</summary>
+      <summary>Compare every included service and stand-alone price</summary>
       <div class="starter-table" tabindex="0" role="region" aria-label="Full-service pricing comparison">
 <table class="compare compare--alacarte compare--tiers">
         <thead><tr><th>Service</th><th>Starter<br><span>try it</span></th><th>Full service<br><span>on its own</span></th><th>Lehrling<br><span>$599/mo</span></th><th>Geselle<br><span>$1,299/mo</span></th><th>Meister<br><span>$2,499/mo</span></th></tr></thead>
@@ -243,6 +250,7 @@
       </table>
       </div>
     </details>
+    </div>
   </div>
 </section>
 
@@ -336,6 +344,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=starter-cart-3"></script>
+<script src="assets/site.js?v=pricing-tabs-1"></script>
 </body>
 </html>

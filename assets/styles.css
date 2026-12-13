@@ -591,3 +591,14 @@ input::placeholder { color: #8a95ab; }
 @media (max-width: 500px) {
   .starter-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Pricing tabs */
+.pricing-nav { padding-top: 24px; scroll-margin-top: 96px; }
+.pricing-nav nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.pricing-nav a { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.pricing-nav a[aria-selected="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.pricing-panel { scroll-margin-top: 100px; }
+.pricing-panel[hidden] { display: none; }
+.pricing-panel .starter-head { padding-top: 28px; }
+.starter-plans .tier .price-card__desc { height: auto; }
