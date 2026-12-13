@@ -208,18 +208,27 @@ document.querySelectorAll('a[href]').forEach(function (link) {
     updateCart();
   }
 
+  updateCart();
   buttons.forEach(function (button) {
-    button.addEventListener('click', function () {
+    button.setAttribute('role', 'button');
+    button.setAttribute('aria-label', button.dataset.cartLabel);
+    button.addEventListener('keydown', function (event) {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      button.click();
+    });
+    button.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       toggle(button);
+      event.preventDefault();
+
+      var bounds = cart.getBoundingClientRect();
       if (button.dataset.starter === 'delivery' && selected.has(button) &&
-          window.matchMedia('(max-width: 760px)').matches) {
+          (bounds.top < 0 || bounds.bottom > window.innerHeight)) {
         cart.focus({ preventScroll: true });
         cart.scrollIntoView({ block: 'start' });
       }
     });
   });
   window.addEventListener('pageshow', updateCart);
-  updateCart();
-  buttons.forEach(function (button) { button.hidden = false; });
-  document.querySelectorAll('[data-starter-fallback]').forEach(function (link) { link.hidden = true; });
 })();
