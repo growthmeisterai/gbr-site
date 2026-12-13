@@ -29,8 +29,8 @@ var SITE_CONFIG = {
   var booking = document.getElementById('profit-review-calendar');
   if (!booking) return;
   var params = new URLSearchParams(window.location.search);
-  var names = { seo: 'Local SEO & GEO', video: 'Video content & social ads', influencers: 'Influencer partnerships', delivery: 'Delivery platform management', reviews: 'Reviews & responses', direct: 'Direct ordering website', catering: 'Catering & new channels', analytics: 'Sales & profit analytics', menu: 'Menu engineering & redesign', operations: 'Operations consulting', consulting: 'Strategy & tech consulting' };
-  var planNames = { lehrling: 'Lehrling ($599/mo)', geselle: 'Geselle ($1,299/mo)', meister: 'Meister ($2,499/mo)', single: 'Individual services' };
+  var names = { seo: 'Local SEO & GEO', video: 'Video content & social ads', influencers: 'Influencer partnerships', delivery: 'DoorDash Starter ($99/mo)', reviews: 'Reviews & responses', direct: 'Direct ordering website', catering: 'Catering & new channels', analytics: 'Sales & profit analytics', menu: 'Menu engineering & redesign', operations: 'Operations consulting', consulting: 'Strategy & tech consulting' };
+  var planNames = { lehrling: 'Lehrling ($599/mo)', geselle: 'Geselle ($1,299/mo)', meister: 'Meister ($2,499/mo)', single: 'Individual services', 'delivery-full': 'All-Platform Delivery Management ($399/mo)' };
   var plan = params.get('plan') || '';
   var services = (params.get('services') || '').split(',').filter(Boolean).map(function (x) {
     var a = x.split(':'); return (names[a[0]] || a[0]) + ' (' + (a[1] === 'full' ? 'Full' : '$99 starter') + ')';
@@ -55,7 +55,7 @@ var STRIPE_LINKS = {
     meister: 'https://buy.stripe.com/14A8wIbhx3xEfTagw1bo407',
     seo: 'https://buy.stripe.com/14AdR22L10lsbCU7Zvbo408',
     video: 'https://buy.stripe.com/aFadR299p3xEcGYdjPbo409',
-    delivery: 'https://buy.stripe.com/14A4gs0CT8RYayQ3Jfbo40a',
+
     reviews: 'https://buy.stripe.com/fZu3co99peci9uMbbHbo40b',
     analytics: 'https://buy.stripe.com/8x27sEclBb068qI5Rnbo40c',
     influencers: 'https://buy.stripe.com/14AaEQ71hc4a36oa7Dbo40d',
@@ -175,19 +175,20 @@ document.querySelectorAll('a[href]').forEach(function (link) {
       items.append(row);
     });
 
-    if (count === 1) {
-      var service = selected.values().next().value.dataset.starter;
-      action.href = STRIPE_LINKS.live[service];
+    var service = count === 1 ? selected.values().next().value.dataset.starter : '';
+    var checkout = STRIPE_LINKS.live[service];
+    if (checkout) {
+      action.href = checkout;
       action.textContent = 'Continue to Stripe';
       note.textContent = 'Review your $99 monthly subscription in Stripe.';
-    } else if (count > 1) {
+    } else if (count > 0) {
       var url = new URL('contact.html', window.location.href);
       url.searchParams.set('plan', 'single');
       url.searchParams.set('services', Array.from(selected, function (button) {
         return button.dataset.starter + ':starter';
       }).join(','));
       action.href = withCampaignTags(url.href);
-      action.textContent = 'Request selected services';
+      action.textContent = count === 1 ? 'Request DoorDash Starter' : 'Request selected services';
       note.textContent = 'We’ll confirm your selections on a short call and arrange payment.';
     } else {
       action.removeAttribute('href');
