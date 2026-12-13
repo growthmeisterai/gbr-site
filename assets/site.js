@@ -209,8 +209,17 @@ document.querySelectorAll('a[href]').forEach(function (link) {
   }
 
   buttons.forEach(function (button) {
-    button.addEventListener('click', function () { toggle(button); });
+    button.addEventListener('click', function () {
+      toggle(button);
+      if (button.dataset.starter === 'delivery' && selected.has(button) &&
+          window.matchMedia('(max-width: 760px)').matches) {
+        cart.focus({ preventScroll: true });
+        cart.scrollIntoView({ block: 'start' });
+      }
+    });
   });
   window.addEventListener('pageshow', updateCart);
   updateCart();
+  buttons.forEach(function (button) { button.hidden = false; });
+  document.querySelectorAll('[data-starter-fallback]').forEach(function (link) { link.hidden = true; });
 })();
