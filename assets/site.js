@@ -232,3 +232,57 @@ document.querySelectorAll('a[href]').forEach(function (link) {
   });
   window.addEventListener('pageshow', updateCart);
 })();
+
+
+// Pricing views stay linkable and both sections remain available without JavaScript.
+(function () {
+  var nav = document.querySelector('#pricing-options nav');
+  if (!nav) return;
+
+  var tabs = Array.from(nav.querySelectorAll('a'));
+  var panels = tabs.map(function (tab) {
+    return document.getElementById(tab.hash.slice(1));
+  });
+
+  function show(index) {
+    tabs.forEach(function (tab, position) {
+      var active = position === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[position].hidden = !active;
+    });
+  }
+
+  function fromHash() {
+    if (window.location.hash === '#plans') show(1);
+    else if (['', '#calculator', '#delivery-plans', '#starter-cart'].includes(window.location.hash)) show(0);
+  }
+
+  function activate(index) {
+    show(index);
+    history.pushState(null, '', tabs[index].hash);
+  }
+
+  nav.setAttribute('role', 'tablist');
+  tabs.forEach(function (tab, index) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activate(index);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var next = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      activate(next);
+      tabs[next].focus();
+    });
+  });
+  show(0);
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+})();
