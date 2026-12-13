@@ -50,6 +50,7 @@ var SITE_CONFIG = {
 // ---------------------------------------------------------------
 var STRIPE_LINKS = {
   live: {
+    delivery: 'https://buy.stripe.com/7sY7sE1GX4BIgXecfLbo40j',
     lehrling: 'https://buy.stripe.com/9B6eV63P59W29uMbbHbo405',
     geselle: 'https://buy.stripe.com/8x27sEadt7NU8qIfrXbo406',
     meister: 'https://buy.stripe.com/14A8wIbhx3xEfTagw1bo407',
@@ -81,7 +82,7 @@ var STRIPE_LINKS = {
 (function () {
   var lead = document.getElementById('ty-lead');
   if (!lead) return;
-  var labels = { lehrling: 'the Lehrling plan', geselle: 'the Geselle plan', meister: 'the Meister plan', seo: 'the Local SEO & GEO starter', video: 'the video content starter', delivery: 'the delivery platform starter', reviews: 'the reviews & responses starter', analytics: 'the profit analytics starter', influencers: 'the influencer partnerships starter', direct: 'the direct ordering website starter', catering: 'the catering starter', menu: 'the menu engineering starter', operations: 'the operations consulting starter', consulting: 'the strategy consulting starter' };
+  var labels = { lehrling: 'the Lehrling plan', geselle: 'the Geselle plan', meister: 'the Meister plan', seo: 'the Local SEO & GEO starter', video: 'the video content starter', delivery: 'DoorDash Starter', 'delivery-full': 'All-Platform Delivery Management', reviews: 'the reviews & responses starter', analytics: 'the profit analytics starter', influencers: 'the influencer partnerships starter', direct: 'the direct ordering website starter', catering: 'the catering starter', menu: 'the menu engineering starter', operations: 'the operations consulting starter', consulting: 'the strategy consulting starter' };
   var item = new URLSearchParams(window.location.search).get('item');
   if (labels[item]) lead.textContent = 'Thank you for choosing ' + labels[item] + '. A receipt is on its way to your inbox.';
   var book = document.getElementById('ty-book');
@@ -188,7 +189,7 @@ document.querySelectorAll('a[href]').forEach(function (link) {
         return button.dataset.starter + ':starter';
       }).join(','));
       action.href = withCampaignTags(url.href);
-      action.textContent = count === 1 ? 'Request DoorDash Starter' : 'Request selected services';
+      action.textContent = 'Request selected services';
       note.textContent = 'We’ll confirm your selections on a short call and arrange payment.';
     } else {
       action.removeAttribute('href');
