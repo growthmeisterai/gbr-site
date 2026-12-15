@@ -30,10 +30,10 @@ var SITE_CONFIG = {
   if (!booking) return;
   var params = new URLSearchParams(window.location.search);
   var names = { seo: 'Local SEO & GEO', video: 'Video content & social ads', influencers: 'Influencer partnerships', delivery: 'DoorDash Starter ($99/mo)', reviews: 'Reviews & responses', direct: 'Direct ordering website', catering: 'Catering & new channels', analytics: 'Sales & profit analytics', menu: 'Menu engineering & redesign', operations: 'Operations consulting', consulting: 'Strategy & tech consulting' };
-  var planNames = { lehrling: 'Lehrling ($599/mo)', geselle: 'Geselle ($1,299/mo)', meister: 'Meister ($2,499/mo)', single: 'Individual services', 'delivery-full': 'All-Platform Delivery Management ($399/mo)' };
+  var planNames = { lehrling: 'Lehrling ($599/mo)', geselle: 'Geselle ($1,299/mo)', meister: 'Meister ($2,499/mo)', single: 'Individual services', 'delivery-full': 'All-Platform Delivery Management ($299/mo)' };
   var plan = params.get('plan') || '';
   var services = (params.get('services') || '').split(',').filter(Boolean).map(function (x) {
-    var a = x.split(':'); return (names[a[0]] || a[0]) + ' (' + (a[1] === 'full' ? 'Full' : '$99 starter') + ')';
+    var a = x.split(':'); return (names[a[0]] || a[0]) + ' (' + (a[1] === 'full' ? '$299/month full service' : '$99 starter') + ')';
   }).join('; ');
   var selection = services || (plan !== 'single' && planNames[plan]);
   if (!selection) return;
@@ -144,7 +144,8 @@ document.querySelectorAll('a[href]').forEach(function (link) {
   }
 
   function title(button) {
-    return button.closest('article').querySelector('h3').textContent;
+    var heading = button.closest('.service-options')?.querySelector('h3');
+    return (heading || button.closest('article').querySelector('h3')).textContent;
   }
 
   function updateCart() {
