@@ -12,7 +12,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://www.growth-meister.com/pricing.html">
-<link rel="stylesheet" href="assets/styles.css?v=individual-full-service-1">
+<link rel="stylesheet" href="assets/styles.css?v=cart-tiers-1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,14 +54,14 @@
           <h3>DoorDash Starter</h3>
           <p><strong>$99/month</strong> per location</p>
           <p>We optimize your DoorDash listing and manage promotions to help you grow sales while keeping fees and discounts in view.</p>
-          <a class="starter-add" data-starter="delivery" data-cart-label="Add DoorDash Starter to cart" href="https://buy.stripe.com/7sY7sE1GX4BIgXecfLbo40j">Buy DoorDash Starter</a>
+          <a class="starter-add" data-cart-service="delivery" data-cart-label="Add DoorDash Starter to cart" href="https://buy.stripe.com/7sY7sE1GX4BIgXecfLbo40j">Buy DoorDash Starter</a>
           <a href="https://buy.stripe.com/7sY7sE1GX4BIgXecfLbo40j">Buy DoorDash Starter directly</a>
         </article>
         <article class="card starter-card">
           <h3>Full Service · All-Platform Delivery Management</h3>
           <p><strong>$299/month</strong> per location</p>
           <p>We manage listings, promotions and ad campaigns across DoorDash, Uber Eats, Grubhub and Weee! where available. We also set up additional delivery channels that fit your business.</p>
-          <a class="btn btn--ghost" href="https://buy.stripe.com/14AbIUetJ4BIbCUa7Dbo40l">Buy all-platform management</a>
+          <a class="starter-add" data-cart-service="delivery" data-cart-tier="full" href="https://buy.stripe.com/14AbIUetJ4BIbCUa7Dbo40l">Buy all-platform management</a>
         </article>
       </div>
       <p class="form__note">Platform fees and ad spend are separate.</p>
@@ -73,12 +73,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>Monthly profit-by-channel summary.</p>
-            <a class="starter-add" data-starter="analytics" data-cart-label="Add Sales &amp; profit snapshot to cart" href="contact.html?plan=single&amp;services=analytics:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="analytics" data-cart-label="Add Sales &amp; profit snapshot to cart" href="contact.html?plan=single&amp;services=analytics:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>See margins after fees and track campaign results in a live dashboard. Review the numbers and next steps on a monthly call.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=analytics:full">Request full service</a>
+            <a class="starter-add" data-cart-service="analytics" data-cart-tier="full" href="contact.html?plan=single&amp;services=analytics:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -88,12 +88,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>Monthly website health check + Google ordering link upkeep.</p>
-            <a class="starter-add" data-starter="direct" data-cart-label="Add Ordering website checkup to cart" href="contact.html?plan=single&amp;services=direct:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="direct" data-cart-label="Add Ordering website checkup to cart" href="contact.html?plan=single&amp;services=direct:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>We build and maintain a custom direct-ordering website and run email and SMS campaigns.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=direct:full">Request full service</a>
+            <a class="starter-add" data-cart-service="direct" data-cart-tier="full" href="contact.html?plan=single&amp;services=direct:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -103,12 +103,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>4 short videos edited from your own footage.</p>
-            <a class="starter-add" data-starter="video" data-cart-label="Add Short video editing to cart" href="contact.html?plan=single&amp;services=video:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="video" data-cart-label="Add Short video editing to cart" href="contact.html?plan=single&amp;services=video:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>We shoot on site monthly, edit and publish content, and manage Meta and TikTok ad campaigns. Ad spend is separate.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=video:full">Request full service</a>
+            <a class="starter-add" data-cart-service="video" data-cart-tier="full" href="contact.html?plan=single&amp;services=video:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -118,12 +118,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>Google Business Profile management + monthly posts.</p>
-            <a class="starter-add" data-starter="seo" data-cart-label="Add Google Business Profile upkeep to cart" href="contact.html?plan=single&amp;services=seo:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="seo" data-cart-label="Add Google Business Profile upkeep to cart" href="contact.html?plan=single&amp;services=seo:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>We optimize your listings and website for local search and AI-assisted discovery, then report on rankings monthly.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=seo:full">Request full service</a>
+            <a class="starter-add" data-cart-service="seo" data-cart-tier="full" href="contact.html?plan=single&amp;services=seo:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -133,12 +133,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>Human-written replies to up to 60 reviews.</p>
-            <a class="starter-add" data-starter="reviews" data-cart-label="Add Reviews &amp; responses to cart" href="contact.html?plan=single&amp;services=reviews:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="reviews" data-cart-label="Add Reviews &amp; responses to cart" href="contact.html?plan=single&amp;services=reviews:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>We monitor reviews, reply in your business’s voice with human oversight, and report common customer feedback.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=reviews:full">Request full service</a>
+            <a class="starter-add" data-cart-service="reviews" data-cart-tier="full" href="contact.html?plan=single&amp;services=reviews:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -148,12 +148,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>Monthly item margin review with top 5 recommendations.</p>
-            <a class="starter-add" data-starter="menu" data-cart-label="Add Menu engineering &amp; redesign to cart" href="contact.html?plan=single&amp;services=menu:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="menu" data-cart-label="Add Menu engineering &amp; redesign to cart" href="contact.html?plan=single&amp;services=menu:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>We analyze which items sell and what they earn, then update pricing and redesign your menu for print, web and delivery apps.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=menu:full">Request full service</a>
+            <a class="starter-add" data-cart-service="menu" data-cart-tier="full" href="contact.html?plan=single&amp;services=menu:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -163,12 +163,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>Setup and monthly upkeep on one catering platform.</p>
-            <a class="starter-add" data-starter="catering" data-cart-label="Add Catering &amp; new channels to cart" href="contact.html?plan=single&amp;services=catering:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="catering" data-cart-label="Add Catering &amp; new channels to cart" href="contact.html?plan=single&amp;services=catering:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>We build catering packages, set up multiple platforms and run outreach to corporate buyers.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=catering:full">Request full service</a>
+            <a class="starter-add" data-cart-service="catering" data-cart-tier="full" href="contact.html?plan=single&amp;services=catering:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -178,12 +178,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>5 new vetted local creators shortlisted every month.</p>
-            <a class="starter-add" data-starter="influencers" data-cart-label="Add Influencer partnerships to cart" href="contact.html?plan=single&amp;services=influencers:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="influencers" data-cart-label="Add Influencer partnerships to cart" href="contact.html?plan=single&amp;services=influencers:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>We source creators, negotiate partnerships, coordinate campaigns and track results by creator. Creator fees are separate.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=influencers:full">Request full service</a>
+            <a class="starter-add" data-cart-service="influencers" data-cart-tier="full" href="contact.html?plan=single&amp;services=influencers:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -193,12 +193,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>1-hour remote process review every month.</p>
-            <a class="starter-add" data-starter="operations" data-cart-label="Add Operations consulting to cart" href="contact.html?plan=single&amp;services=operations:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="operations" data-cart-label="Add Operations consulting to cart" href="contact.html?plan=single&amp;services=operations:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>We work with your team on order flow, ticket times, prep, waste and operating checklists.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=operations:full">Request full service</a>
+            <a class="starter-add" data-cart-service="operations" data-cart-tier="full" href="contact.html?plan=single&amp;services=operations:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -208,12 +208,12 @@
           <article class="card starter-card">
             <h4>Starter · $99/month</h4>
             <p>1-hour strategy call every month.</p>
-            <a class="starter-add" data-starter="consulting" data-cart-label="Add Strategy &amp; tech consulting to cart" href="contact.html?plan=single&amp;services=consulting:starter">Request this starter</a>
+            <a class="starter-add" data-cart-service="consulting" data-cart-label="Add Strategy &amp; tech consulting to cart" href="contact.html?plan=single&amp;services=consulting:starter">Request this starter</a>
           </article>
           <article class="card starter-card">
             <h4>Full Service · $299/month</h4>
             <p>Get ongoing advice on sales channels, pricing, systems and planning new locations.</p>
-            <a class="btn btn--ghost" href="contact.html?plan=single&amp;services=consulting:full">Request full service</a>
+            <a class="starter-add" data-cart-service="consulting" data-cart-tier="full" href="contact.html?plan=single&amp;services=consulting:full">Request full service</a>
           </article>
         </div>
       </section>
@@ -443,6 +443,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=individual-full-service-1"></script>
+<script src="assets/site.js?v=cart-tiers-1"></script>
 </body>
 </html>

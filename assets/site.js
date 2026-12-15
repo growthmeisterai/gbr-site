@@ -33,7 +33,10 @@ var SITE_CONFIG = {
   var planNames = { lehrling: 'Lehrling ($599/mo)', geselle: 'Geselle ($1,299/mo)', meister: 'Meister ($2,499/mo)', single: 'Individual services', 'delivery-full': 'All-Platform Delivery Management ($299/mo)' };
   var plan = params.get('plan') || '';
   var services = (params.get('services') || '').split(',').filter(Boolean).map(function (x) {
-    var a = x.split(':'); return (names[a[0]] || a[0]) + ' (' + (a[1] === 'full' ? '$299/month full service' : '$99 starter') + ')';
+    var a = x.split(':');
+    var full = a[1] === 'full';
+    var name = full && a[0] === 'delivery' ? 'All-Platform Delivery Management' : names[a[0]] || a[0];
+    return name + ' (' + (full ? '$299/month full service' : '$99 starter') + ')';
   }).join('; ');
   var selection = services || (plan !== 'single' && planNames[plan]);
   if (!selection) return;
@@ -51,6 +54,7 @@ var SITE_CONFIG = {
 var STRIPE_LINKS = {
   live: {
     delivery: 'https://buy.stripe.com/7sY7sE1GX4BIgXecfLbo40j',
+    'delivery-full': 'https://buy.stripe.com/14AbIUetJ4BIbCUa7Dbo40l',
     lehrling: 'https://buy.stripe.com/9B6eV63P59W29uMbbHbo405',
     geselle: 'https://buy.stripe.com/8x27sEadt7NU8qIfrXbo406',
     meister: 'https://buy.stripe.com/14A8wIbhx3xEfTagw1bo407',
@@ -119,76 +123,94 @@ document.querySelectorAll('a[href]').forEach(function (link) {
   if (internalPage || link.hasAttribute('data-calendly')) link.href = withCampaignTags(link.href);
 });
 
-// Starter cart. Stripe Payment Links cover one service per checkout.
+// Each service has one cart selection. Stripe Payment Links cover one selection per checkout.
 (function () {
   var cart = document.getElementById('starter-cart');
   if (!cart) return;
 
-  var buttons = Array.from(document.querySelectorAll('[data-starter]'));
+  var options = Array.from(document.querySelectorAll('[data-cart-service]'), function (link) {
+    var service = link.dataset.cartService;
+    var tier = link.dataset.cartTier || 'starter';
+    var parent = link.closest('article');
+    var heading = link.closest('.service-options')?.querySelector('h3') || parent.querySelector('h3');
+    var title = heading.textContent;
+    if (service !== 'delivery') title += tier === 'full' ? ' — Full Service' : ' — Starter';
+    return { link: link, service: service, tier: tier, title: title, price: tier === 'full' ? 299 : 99 };
+  });
   var items = document.getElementById('cart-items');
   var empty = document.getElementById('cart-empty');
   var total = document.getElementById('cart-total');
   var note = document.getElementById('cart-note');
   var action = document.getElementById('cart-action');
   var jump = document.getElementById('cart-jump');
-  var selected = new Set();
+  var selected = new Map();
   var storageKey = 'growth-meister-starter-cart';
+
+  function itemId(option) {
+    return option.service + ':' + option.tier;
+  }
 
   try {
     var saved = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
-    buttons.forEach(function (button) {
-      if (Array.isArray(saved) && saved.includes(button.dataset.starter)) selected.add(button);
-    });
+    if (Array.isArray(saved)) {
+      saved.forEach(function (id) {
+        var key = typeof id === 'string' && !id.includes(':') ? id + ':starter' : id;
+        var option = options.find(function (entry) { return itemId(entry) === key; });
+        if (option) selected.set(option.service, option);
+      });
+    }
   } catch {
     // The cart still works for this visit if browser storage is unavailable.
   }
 
-  function title(button) {
-    var heading = button.closest('.service-options')?.querySelector('h3');
-    return (heading || button.closest('article').querySelector('h3')).textContent;
+  function blocked(option) {
+    return option.tier === 'starter' && selected.get(option.service)?.tier === 'full';
   }
 
   function updateCart() {
-    var count = selected.size;
-    var amount = '$' + (count * 99).toLocaleString('en-US');
+    var list = Array.from(selected.values());
+    var count = list.length;
+    var amount = '$' + list.reduce(function (sum, option) { return sum + option.price; }, 0).toLocaleString('en-US');
     total.textContent = amount;
     empty.hidden = count > 0;
     note.hidden = action.hidden = jump.hidden = count === 0;
     jump.textContent = 'View cart (' + count + ') · ' + amount + '/mo';
     items.replaceChildren();
 
-    buttons.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(selected.has(button)));
-      button.textContent = selected.has(button) ? 'Added ✓' : 'Add to cart';
-      if (!selected.has(button)) return;
-
+    options.forEach(function (option) {
+      var chosen = selected.get(option.service) === option;
+      var unavailable = blocked(option);
+      option.link.setAttribute('aria-pressed', String(chosen));
+      option.link.setAttribute('aria-disabled', String(unavailable));
+      option.link.textContent = unavailable ? 'Full Service selected' : chosen ? 'Added ✓' : 'Add to cart';
+    });
+    list.forEach(function (option) {
       var row = document.createElement('li');
       var name = document.createElement('span');
-      name.textContent = title(button);
+      name.textContent = option.title + ' · $' + option.price + '/mo';
       var remove = document.createElement('button');
       remove.type = 'button';
       remove.textContent = 'Remove';
-      remove.setAttribute('aria-label', 'Remove ' + title(button));
+      remove.setAttribute('aria-label', 'Remove ' + option.title);
       remove.addEventListener('click', function () {
-        toggle(button);
-        (items.querySelector('button') || button).focus();
+        toggle(option);
+        (items.querySelector('button') || option.link).focus();
       });
       row.append(name, remove);
       items.append(row);
     });
 
-    var service = count === 1 ? selected.values().next().value.dataset.starter : '';
-    var checkout = STRIPE_LINKS.live[service];
+    var single = count === 1 ? list[0] : null;
+    var checkoutKey = single && (single.tier === 'starter' ? single.service : single.service + '-full');
+    var checkout = checkoutKey && STRIPE_LINKS.live[checkoutKey];
     if (checkout) {
       action.href = checkout;
       action.textContent = 'Continue to Stripe';
-      note.textContent = 'Review your $99 monthly subscription in Stripe.';
+      note.textContent = 'Review your $' + single.price + ' monthly subscription in Stripe.';
     } else if (count > 0) {
       var url = new URL('contact.html', window.location.href);
       url.searchParams.set('plan', 'single');
-      url.searchParams.set('services', Array.from(selected, function (button) {
-        return button.dataset.starter + ':starter';
-      }).join(','));
+      url.searchParams.set('services', list.map(itemId).join(','));
       action.href = withCampaignTags(url.href);
       action.textContent = 'Request selected services';
       note.textContent = 'We’ll confirm your selections on a short call and arrange payment.';
@@ -197,13 +219,11 @@ document.querySelectorAll('a[href]').forEach(function (link) {
     }
   }
 
-  function toggle(button) {
-    if (selected.has(button)) selected.delete(button);
-    else selected.add(button);
+  function toggle(option) {
+    if (selected.get(option.service) === option) selected.delete(option.service);
+    else selected.set(option.service, option);
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify(Array.from(selected, function (item) {
-        return item.dataset.starter;
-      })));
+      sessionStorage.setItem(storageKey, JSON.stringify(Array.from(selected.values(), itemId)));
     } catch {
       // Storage is optional.
     }
@@ -211,21 +231,26 @@ document.querySelectorAll('a[href]').forEach(function (link) {
   }
 
   updateCart();
-  buttons.forEach(function (button) {
-    button.setAttribute('role', 'button');
-    button.setAttribute('aria-label', button.dataset.cartLabel);
-    button.addEventListener('keydown', function (event) {
+  options.forEach(function (option) {
+    var link = option.link;
+    link.setAttribute('role', 'button');
+    link.setAttribute('aria-label', link.dataset.cartLabel || 'Add ' + option.title + ' to cart');
+    link.addEventListener('keydown', function (event) {
       if (event.key !== ' ') return;
       event.preventDefault();
-      button.click();
+      link.click();
     });
-    button.addEventListener('click', function (event) {
+    link.addEventListener('click', function (event) {
+      if (blocked(option)) {
+        event.preventDefault();
+        return;
+      }
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      toggle(button);
+      toggle(option);
       event.preventDefault();
 
       var bounds = cart.getBoundingClientRect();
-      if (button.dataset.starter === 'delivery' && selected.has(button) &&
+      if (option.service === 'delivery' && selected.get(option.service) === option &&
           (bounds.top < 0 || bounds.bottom > window.innerHeight)) {
         cart.focus({ preventScroll: true });
         cart.scrollIntoView({ block: 'start' });
@@ -234,7 +259,6 @@ document.querySelectorAll('a[href]').forEach(function (link) {
   });
   window.addEventListener('pageshow', updateCart);
 })();
-
 
 // Pricing views stay linkable and both sections remain available without JavaScript.
 (function () {

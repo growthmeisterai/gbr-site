@@ -606,3 +606,5 @@ input::placeholder { color: #8a95ab; }
 .service-options { margin-block: 26px; scroll-margin-top: 100px; }
 .service-options > h3 { margin-bottom: 12px; }
 .service-options .starter-card h4 { margin: 0; }
+
+.starter-add[aria-disabled="true"] { opacity: .65; cursor: not-allowed; }
