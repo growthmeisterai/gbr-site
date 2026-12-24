@@ -608,3 +608,6 @@ input::placeholder { color: #8a95ab; }
 .service-options .starter-card h4 { margin: 0; }
 
 .starter-add[aria-disabled="true"] { opacity: .65; cursor: not-allowed; }
+
+.brand__full-logo { width: 106px; height: 66px; object-fit: contain; }
+.footer__full-logo { width: 150px; height: auto; background: white; border-radius: 6px; }
