@@ -611,3 +611,8 @@ input::placeholder { color: #8a95ab; }
 
 .brand__full-logo { width: 106px; height: 66px; object-fit: contain; }
 .footer__full-logo { width: 150px; height: auto; filter: drop-shadow(0 1px 2px rgba(255,255,255,.9)); }
+
+.footer__logo-colors { display: block; position: relative; width: 150px; aspect-ratio: 1589 / 990; }
+.footer__logo-colors img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.footer__logo-graphic { clip-path: inset(0 0 19% 0); filter: brightness(1.5) saturate(1.25); }
+.footer__logo-text { clip-path: inset(81% 0 0 0); filter: brightness(0) invert(1); }
