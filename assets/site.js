@@ -172,6 +172,11 @@ document.querySelectorAll('a[href]').forEach(function (link) {
     var count = list.length;
     var amount = '$' + list.reduce(function (sum, option) { return sum + option.price; }, 0).toLocaleString('en-US');
     total.textContent = amount;
+    var cartBadge = document.querySelector('.header-cart');
+    if (cartBadge) {
+      cartBadge.querySelector('.header-cart__count').textContent = count;
+      cartBadge.setAttribute('aria-label', 'View cart, ' + count + (count === 1 ? ' item' : ' items'));
+    }
     empty.hidden = count > 0;
     note.hidden = action.hidden = jump.hidden = count === 0;
     jump.textContent = 'View cart (' + count + ') · ' + amount + '/mo';
@@ -311,4 +316,25 @@ document.querySelectorAll('a[href]').forEach(function (link) {
   show(0);
   fromHash();
   window.addEventListener('hashchange', fromHash);
+})();
+
+(function () {
+  var cartLink = document.querySelector('.header-cart');
+  if (!cartLink) return;
+  try {
+    var saved = JSON.parse(sessionStorage.getItem('growth-meister-starter-cart') || '[]');
+    var count = Array.isArray(saved) ? new Set(saved.filter(function (item) { return typeof item === 'string'; }).map(function (item) { return item.split(':')[0]; })).size : 0;
+    cartLink.querySelector('.header-cart__count').textContent = count;
+    cartLink.setAttribute('aria-label', 'View cart, ' + count + (count === 1 ? ' item' : ' items'));
+  } catch (e) {
+    // The cart works without browser storage.
+  }
+  cartLink.addEventListener('click', function (event) {
+    if (!document.getElementById('starter-cart') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var individual = document.getElementById('individual-tab');
+    if (individual && individual.getAttribute('aria-selected') !== 'true') individual.click();
+    history.replaceState(null, '', '#starter-cart');
+    document.getElementById('starter-cart').scrollIntoView({ block: 'start' });
+  });
 })();
