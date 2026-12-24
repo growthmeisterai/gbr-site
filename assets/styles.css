@@ -1,4 +1,4 @@
-/* Growth Meister AI — site styles (v2, Framer-style look)
+/* Growth-Meister AI — site styles (v2, Framer-style look)
    Self-hosted Geist (OFL) — no third-party font requests. */
 
 @font-face {
@@ -327,7 +327,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--ink); outli
 .footer__grid li { margin-bottom: 9px; }
 .footer__brand .brand__name { color: #8fb0ff; }
 .footer__brand .brand__name span { color: #c9d4ea; }
-.footer__wordmark { font-weight: 700; letter-spacing: -0.05em; font-size: clamp(3.4rem, 12vw, 11rem); line-height: .85; margin: 72px 0 0; background: linear-gradient(90deg, #2a55c4, #15af85 70%, #2ee59a); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; overflow: hidden; }
+.footer__wordmark { font-weight: 700; letter-spacing: -0.05em; font-size: clamp(2.2rem, 9.5vw, 9rem); line-height: .85; margin: 72px 0 0; background: linear-gradient(90deg, #2a55c4, #15af85 70%, #2ee59a); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; overflow: hidden; }
 .footer__bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 0; padding: 22px 0 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .86rem; }
 @media (max-width: 1000px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer__grid { grid-template-columns: 1fr; } }
